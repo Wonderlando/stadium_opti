@@ -1,0 +1,1108 @@
+run,team,option,location,upgrade_level,alpha,Q
+scenario: No public money,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+scenario: No public money,TWI,J02,Target Field,Status quo,0.0,1.0
+scenario: No public money,WOL,J05,Target Center,Status quo,0.0,1.0
+scenario: No public money,LYN,J05,Target Center,Status quo,0.0,1.0
+scenario: No public money,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+scenario: No public money,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+scenario: No public money,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+scenario: No public money,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+scenario: No public money,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+scenario: Wild state ask only,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+scenario: Wild state ask only,TWI,J03,Target Field,Minor: 20-yr capital fund,200.0,1.08625
+scenario: Wild state ask only,WOL,J05,Target Center,Status quo,0.0,1.0
+scenario: Wild state ask only,LYN,J05,Target Center,Status quo,0.0,1.0
+scenario: Wild state ask only,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+scenario: Wild state ask only,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+scenario: Wild state ask only,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+scenario: Wild state ask only,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+scenario: Wild state ask only,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+scenario: U.S. Bank Stadium state share,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+scenario: U.S. Bank Stadium state share,TWI,J04,Target Field,Major renovation,226.5,1.1725
+scenario: U.S. Bank Stadium state share,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+scenario: U.S. Bank Stadium state share,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+scenario: U.S. Bank Stadium state share,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+scenario: U.S. Bank Stadium state share,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+scenario: U.S. Bank Stadium state share,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+scenario: U.S. Bank Stadium state share,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+scenario: U.S. Bank Stadium state share,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+scenario: Base case,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+scenario: Base case,TWI,J04,Target Field,Major renovation,226.5,1.1725
+scenario: Base case,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+scenario: Base case,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+scenario: Base case,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+scenario: Base case,FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+scenario: Base case,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+scenario: Base case,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+scenario: Base case,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+scenario: Two major projects,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+scenario: Two major projects,TWI,J27,Bloomington (SE of Mall of America),New build,702.15,1.345
+scenario: Two major projects,WOL,J05,Target Center,Status quo,0.0,1.0
+scenario: Two major projects,LYN,J05,Target Center,Status quo,0.0,1.0
+scenario: Two major projects,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+scenario: Two major projects,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+scenario: Two major projects,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+scenario: Two major projects,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+scenario: Two major projects,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+scenario: Generous,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+scenario: Generous,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+scenario: Generous,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+scenario: Generous,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+scenario: Generous,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+scenario: Generous,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+scenario: Generous,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+scenario: Generous,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+scenario: Generous,AUR,J28,Bloomington (SE of Mall of America),New build,64.5525,1.175
+fine B=0 draw=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=0 draw=true,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=0 draw=true,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=0 draw=true,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=0 draw=true,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=0 draw=true,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=0 draw=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=0 draw=true,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=0 draw=true,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=50 draw=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=50 draw=true,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=50 draw=true,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=50 draw=true,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=50 draw=true,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=50 draw=true,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=50 draw=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=50 draw=true,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=50 draw=true,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=100 draw=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=100 draw=true,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=100 draw=true,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=100 draw=true,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=100 draw=true,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=100 draw=true,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=100 draw=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=100 draw=true,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=100 draw=true,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=150 draw=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=150 draw=true,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=150 draw=true,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=150 draw=true,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=150 draw=true,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=150 draw=true,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=150 draw=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=150 draw=true,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=150 draw=true,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=200 draw=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=200 draw=true,TWI,J03,Target Field,Minor: 20-yr capital fund,200.0,1.08625
+fine B=200 draw=true,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=200 draw=true,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=200 draw=true,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=200 draw=true,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=200 draw=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=200 draw=true,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=200 draw=true,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=250 draw=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=250 draw=true,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=250 draw=true,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=250 draw=true,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=250 draw=true,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=250 draw=true,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=250 draw=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=250 draw=true,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=250 draw=true,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=300 draw=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=300 draw=true,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=300 draw=true,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=300 draw=true,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=300 draw=true,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=300 draw=true,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=300 draw=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=300 draw=true,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=300 draw=true,AUR,J45,Upper Harbor Terminal,New build,70.4415,1.175
+fine B=350 draw=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=350 draw=true,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=350 draw=true,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=350 draw=true,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=350 draw=true,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=350 draw=true,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=350 draw=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=350 draw=true,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=350 draw=true,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=400 draw=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=400 draw=true,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=400 draw=true,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=400 draw=true,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=400 draw=true,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=400 draw=true,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=400 draw=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=400 draw=true,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=400 draw=true,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=450 draw=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=450 draw=true,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=450 draw=true,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=450 draw=true,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=450 draw=true,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=450 draw=true,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=450 draw=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=450 draw=true,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=450 draw=true,AUR,J45,Upper Harbor Terminal,New build,70.4415,1.175
+fine B=500 draw=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=500 draw=true,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=500 draw=true,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=500 draw=true,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=500 draw=true,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=500 draw=true,FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=500 draw=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=500 draw=true,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=500 draw=true,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=550 draw=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=550 draw=true,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=550 draw=true,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=550 draw=true,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=550 draw=true,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=550 draw=true,FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=550 draw=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=550 draw=true,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=550 draw=true,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=600 draw=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=600 draw=true,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=600 draw=true,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=600 draw=true,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=600 draw=true,WIL,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=600 draw=true,FRO,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=600 draw=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=600 draw=true,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=600 draw=true,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=650 draw=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=650 draw=true,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=650 draw=true,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=650 draw=true,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=650 draw=true,WIL,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=650 draw=true,FRO,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=650 draw=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=650 draw=true,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=650 draw=true,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=700 draw=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=700 draw=true,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=700 draw=true,WOL,J43,Upper Harbor Terminal,New build,670.44,1.175
+fine B=700 draw=true,LYN,J43,Upper Harbor Terminal,New build,670.44,1.175
+fine B=700 draw=true,WIL,J43,Upper Harbor Terminal,New build,670.44,1.175
+fine B=700 draw=true,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=700 draw=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=700 draw=true,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=700 draw=true,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=750 draw=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=750 draw=true,TWI,J27,Bloomington (SE of Mall of America),New build,702.15,1.345
+fine B=750 draw=true,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=750 draw=true,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=750 draw=true,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=750 draw=true,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=750 draw=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=750 draw=true,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=750 draw=true,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=800 draw=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=800 draw=true,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=800 draw=true,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=800 draw=true,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=800 draw=true,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=800 draw=true,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=800 draw=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=800 draw=true,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=800 draw=true,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=850 draw=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=850 draw=true,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=850 draw=true,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=850 draw=true,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=850 draw=true,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=850 draw=true,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=850 draw=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=850 draw=true,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=850 draw=true,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=900 draw=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=900 draw=true,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=900 draw=true,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=900 draw=true,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=900 draw=true,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=900 draw=true,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=900 draw=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=900 draw=true,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=900 draw=true,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=950 draw=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=950 draw=true,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=950 draw=true,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=950 draw=true,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=950 draw=true,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=950 draw=true,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=950 draw=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=950 draw=true,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=950 draw=true,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1000 draw=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1000 draw=true,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1000 draw=true,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1000 draw=true,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1000 draw=true,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1000 draw=true,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1000 draw=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1000 draw=true,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=1000 draw=true,AUR,J28,Bloomington (SE of Mall of America),New build,64.5525,1.175
+fine B=1050 draw=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1050 draw=true,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1050 draw=true,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1050 draw=true,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1050 draw=true,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=1050 draw=true,FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=1050 draw=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1050 draw=true,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1050 draw=true,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1100 draw=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1100 draw=true,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1100 draw=true,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1100 draw=true,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1100 draw=true,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=1100 draw=true,FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=1100 draw=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1100 draw=true,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=1100 draw=true,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1150 draw=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1150 draw=true,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1150 draw=true,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1150 draw=true,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1150 draw=true,WIL,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=1150 draw=true,FRO,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=1150 draw=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1150 draw=true,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1150 draw=true,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1200 draw=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1200 draw=true,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1200 draw=true,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1200 draw=true,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1200 draw=true,WIL,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=1200 draw=true,FRO,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=1200 draw=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1200 draw=true,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1200 draw=true,AUR,J28,Bloomington (SE of Mall of America),New build,64.5525,1.175
+fine B=1250 draw=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1250 draw=true,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1250 draw=true,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1250 draw=true,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1250 draw=true,WIL,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=1250 draw=true,FRO,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=1250 draw=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1250 draw=true,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=1250 draw=true,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1300 draw=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1300 draw=true,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1300 draw=true,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1300 draw=true,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1300 draw=true,WIL,J11,Grand Casino Arena,Full vision,425.5,1.13125
+fine B=1300 draw=true,FRO,J11,Grand Casino Arena,Full vision,425.5,1.13125
+fine B=1300 draw=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1300 draw=true,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1300 draw=true,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1350 draw=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1350 draw=true,TWI,J27,Bloomington (SE of Mall of America),New build,702.15,1.345
+fine B=1350 draw=true,WOL,J35,Brooklyn Park,New build,634.2,1.175
+fine B=1350 draw=true,LYN,J35,Brooklyn Park,New build,634.2,1.175
+fine B=1350 draw=true,WIL,J35,Brooklyn Park,New build,634.2,1.175
+fine B=1350 draw=true,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1350 draw=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1350 draw=true,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1350 draw=true,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1400 draw=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1400 draw=true,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1400 draw=true,WOL,J26,Bloomington (SE of Mall of America),New build,611.55,1.175
+fine B=1400 draw=true,LYN,J26,Bloomington (SE of Mall of America),New build,611.55,1.175
+fine B=1400 draw=true,WIL,J26,Bloomington (SE of Mall of America),New build,611.55,1.175
+fine B=1400 draw=true,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1400 draw=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1400 draw=true,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1400 draw=true,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1450 draw=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1450 draw=true,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1450 draw=true,WOL,J26,Bloomington (SE of Mall of America),New build,611.55,1.175
+fine B=1450 draw=true,LYN,J26,Bloomington (SE of Mall of America),New build,611.55,1.175
+fine B=1450 draw=true,WIL,J26,Bloomington (SE of Mall of America),New build,611.55,1.175
+fine B=1450 draw=true,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1450 draw=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1450 draw=true,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1450 draw=true,AUR,J48,Northtown Mall (Blaine),New build,67.38375,1.175
+fine B=1500 draw=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1500 draw=true,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1500 draw=true,WOL,J26,Bloomington (SE of Mall of America),New build,611.55,1.175
+fine B=1500 draw=true,LYN,J26,Bloomington (SE of Mall of America),New build,611.55,1.175
+fine B=1500 draw=true,WIL,J26,Bloomington (SE of Mall of America),New build,611.55,1.175
+fine B=1500 draw=true,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1500 draw=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1500 draw=true,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1500 draw=true,AUR,J37,Brooklyn Park,New build,70.215,1.175
+fine B=0 draw=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=0 draw=false,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=0 draw=false,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=0 draw=false,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=0 draw=false,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=0 draw=false,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=0 draw=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=0 draw=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=0 draw=false,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=50 draw=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=50 draw=false,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=50 draw=false,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=50 draw=false,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=50 draw=false,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=50 draw=false,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=50 draw=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=50 draw=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=50 draw=false,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=100 draw=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=100 draw=false,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=100 draw=false,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=100 draw=false,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=100 draw=false,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=100 draw=false,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=100 draw=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=100 draw=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=100 draw=false,AUR,J45,Upper Harbor Terminal,New build,70.4415,1.175
+fine B=150 draw=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=150 draw=false,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=150 draw=false,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=150 draw=false,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=150 draw=false,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=150 draw=false,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=150 draw=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=150 draw=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=150 draw=false,AUR,J45,Upper Harbor Terminal,New build,70.4415,1.175
+fine B=200 draw=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=200 draw=false,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=200 draw=false,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=200 draw=false,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=200 draw=false,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=200 draw=false,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=200 draw=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=200 draw=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=200 draw=false,AUR,J45,Upper Harbor Terminal,New build,70.4415,1.175
+fine B=250 draw=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=250 draw=false,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=250 draw=false,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=250 draw=false,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=250 draw=false,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=250 draw=false,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=250 draw=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=250 draw=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=250 draw=false,AUR,J45,Upper Harbor Terminal,New build,70.4415,1.175
+fine B=300 draw=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=300 draw=false,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=300 draw=false,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=300 draw=false,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=300 draw=false,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=300 draw=false,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=300 draw=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=300 draw=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=300 draw=false,AUR,J45,Upper Harbor Terminal,New build,70.4415,1.175
+fine B=350 draw=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=350 draw=false,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=350 draw=false,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=350 draw=false,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=350 draw=false,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=350 draw=false,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=350 draw=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=350 draw=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=350 draw=false,AUR,J45,Upper Harbor Terminal,New build,70.4415,1.175
+fine B=400 draw=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=400 draw=false,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=400 draw=false,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=400 draw=false,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=400 draw=false,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=400 draw=false,FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=400 draw=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=400 draw=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=400 draw=false,AUR,J45,Upper Harbor Terminal,New build,70.4415,1.175
+fine B=450 draw=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=450 draw=false,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=450 draw=false,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=450 draw=false,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=450 draw=false,WIL,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=450 draw=false,FRO,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=450 draw=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=450 draw=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=450 draw=false,AUR,J45,Upper Harbor Terminal,New build,70.4415,1.175
+fine B=500 draw=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=500 draw=false,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=500 draw=false,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=500 draw=false,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=500 draw=false,WIL,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=500 draw=false,FRO,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=500 draw=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=500 draw=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=500 draw=false,AUR,J45,Upper Harbor Terminal,New build,70.4415,1.175
+fine B=550 draw=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=550 draw=false,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=550 draw=false,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=550 draw=false,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=550 draw=false,WIL,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=550 draw=false,FRO,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=550 draw=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=550 draw=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=550 draw=false,AUR,J45,Upper Harbor Terminal,New build,70.4415,1.175
+fine B=600 draw=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=600 draw=false,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=600 draw=false,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=600 draw=false,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=600 draw=false,WIL,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=600 draw=false,FRO,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=600 draw=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=600 draw=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=600 draw=false,AUR,J45,Upper Harbor Terminal,New build,70.4415,1.175
+fine B=650 draw=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=650 draw=false,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=650 draw=false,WOL,J26,Bloomington (SE of Mall of America),New build,611.55,1.175
+fine B=650 draw=false,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=650 draw=false,WIL,J26,Bloomington (SE of Mall of America),New build,611.55,1.175
+fine B=650 draw=false,FRO,J26,Bloomington (SE of Mall of America),New build,611.55,1.175
+fine B=650 draw=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=650 draw=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=650 draw=false,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=700 draw=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=700 draw=false,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=700 draw=false,WOL,J43,Upper Harbor Terminal,New build,670.44,1.175
+fine B=700 draw=false,LYN,J43,Upper Harbor Terminal,New build,670.44,1.175
+fine B=700 draw=false,WIL,J43,Upper Harbor Terminal,New build,670.44,1.175
+fine B=700 draw=false,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=700 draw=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=700 draw=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=700 draw=false,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=750 draw=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=750 draw=false,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=750 draw=false,WOL,J43,Upper Harbor Terminal,New build,670.44,1.175
+fine B=750 draw=false,LYN,J43,Upper Harbor Terminal,New build,670.44,1.175
+fine B=750 draw=false,WIL,J43,Upper Harbor Terminal,New build,670.44,1.175
+fine B=750 draw=false,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=750 draw=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=750 draw=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=750 draw=false,AUR,J28,Bloomington (SE of Mall of America),New build,64.5525,1.175
+fine B=800 draw=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=800 draw=false,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=800 draw=false,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=800 draw=false,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=800 draw=false,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=800 draw=false,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=800 draw=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=800 draw=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=800 draw=false,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=850 draw=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=850 draw=false,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=850 draw=false,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=850 draw=false,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=850 draw=false,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=850 draw=false,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=850 draw=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=850 draw=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=850 draw=false,AUR,J28,Bloomington (SE of Mall of America),New build,64.5525,1.175
+fine B=900 draw=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=900 draw=false,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=900 draw=false,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=900 draw=false,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=900 draw=false,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=900 draw=false,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=900 draw=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=900 draw=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=900 draw=false,AUR,J28,Bloomington (SE of Mall of America),New build,64.5525,1.175
+fine B=950 draw=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=950 draw=false,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=950 draw=false,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=950 draw=false,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=950 draw=false,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=950 draw=false,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=950 draw=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=950 draw=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=950 draw=false,AUR,J28,Bloomington (SE of Mall of America),New build,64.5525,1.175
+fine B=1000 draw=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1000 draw=false,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1000 draw=false,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=1000 draw=false,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=1000 draw=false,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=1000 draw=false,FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=1000 draw=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1000 draw=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1000 draw=false,AUR,J28,Bloomington (SE of Mall of America),New build,64.5525,1.175
+fine B=1050 draw=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1050 draw=false,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1050 draw=false,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1050 draw=false,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1050 draw=false,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1050 draw=false,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1050 draw=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1050 draw=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1050 draw=false,AUR,J28,Bloomington (SE of Mall of America),New build,64.5525,1.175
+fine B=1100 draw=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1100 draw=false,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1100 draw=false,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=1100 draw=false,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=1100 draw=false,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1100 draw=false,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1100 draw=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1100 draw=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1100 draw=false,AUR,J28,Bloomington (SE of Mall of America),New build,64.5525,1.175
+fine B=1150 draw=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1150 draw=false,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1150 draw=false,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=1150 draw=false,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=1150 draw=false,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=1150 draw=false,FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=1150 draw=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1150 draw=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1150 draw=false,AUR,J28,Bloomington (SE of Mall of America),New build,64.5525,1.175
+fine B=1200 draw=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1200 draw=false,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1200 draw=false,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=1200 draw=false,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=1200 draw=false,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1200 draw=false,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1200 draw=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1200 draw=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1200 draw=false,AUR,J28,Bloomington (SE of Mall of America),New build,64.5525,1.175
+fine B=1250 draw=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1250 draw=false,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1250 draw=false,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1250 draw=false,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1250 draw=false,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=1250 draw=false,FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=1250 draw=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1250 draw=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1250 draw=false,AUR,J28,Bloomington (SE of Mall of America),New build,64.5525,1.175
+fine B=1300 draw=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1300 draw=false,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=1300 draw=false,WOL,J43,Upper Harbor Terminal,New build,670.44,1.175
+fine B=1300 draw=false,LYN,J43,Upper Harbor Terminal,New build,670.44,1.175
+fine B=1300 draw=false,WIL,J43,Upper Harbor Terminal,New build,670.44,1.175
+fine B=1300 draw=false,FRO,J26,Bloomington (SE of Mall of America),New build,611.55,1.175
+fine B=1300 draw=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1300 draw=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1300 draw=false,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1350 draw=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1350 draw=false,TWI,J27,Bloomington (SE of Mall of America),New build,702.15,1.345
+fine B=1350 draw=false,WOL,J29,Eagan (Viking Lakes parcel),New build,622.875,1.175
+fine B=1350 draw=false,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=1350 draw=false,WIL,J29,Eagan (Viking Lakes parcel),New build,622.875,1.175
+fine B=1350 draw=false,FRO,J29,Eagan (Viking Lakes parcel),New build,622.875,1.175
+fine B=1350 draw=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1350 draw=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1350 draw=false,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1400 draw=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1400 draw=false,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1400 draw=false,WOL,J26,Bloomington (SE of Mall of America),New build,611.55,1.175
+fine B=1400 draw=false,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=1400 draw=false,WIL,J26,Bloomington (SE of Mall of America),New build,611.55,1.175
+fine B=1400 draw=false,FRO,J26,Bloomington (SE of Mall of America),New build,611.55,1.175
+fine B=1400 draw=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1400 draw=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1400 draw=false,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1450 draw=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1450 draw=false,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1450 draw=false,WOL,J26,Bloomington (SE of Mall of America),New build,611.55,1.175
+fine B=1450 draw=false,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=1450 draw=false,WIL,J26,Bloomington (SE of Mall of America),New build,611.55,1.175
+fine B=1450 draw=false,FRO,J26,Bloomington (SE of Mall of America),New build,611.55,1.175
+fine B=1450 draw=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1450 draw=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1450 draw=false,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1500 draw=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1500 draw=false,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1500 draw=false,WOL,J26,Bloomington (SE of Mall of America),New build,611.55,1.175
+fine B=1500 draw=false,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1500 draw=false,WIL,J26,Bloomington (SE of Mall of America),New build,611.55,1.175
+fine B=1500 draw=false,FRO,J26,Bloomington (SE of Mall of America),New build,611.55,1.175
+fine B=1500 draw=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1500 draw=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1500 draw=false,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=0 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=0 one team per new site,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=0 one team per new site,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=0 one team per new site,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=0 one team per new site,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=0 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=0 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=0 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=0 one team per new site,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=50 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=50 one team per new site,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=50 one team per new site,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=50 one team per new site,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=50 one team per new site,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=50 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=50 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=50 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=50 one team per new site,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=100 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=100 one team per new site,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=100 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=100 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=100 one team per new site,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=100 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=100 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=100 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=100 one team per new site,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=150 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=150 one team per new site,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=150 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=150 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=150 one team per new site,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=150 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=150 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=150 one team per new site,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=150 one team per new site,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=200 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=200 one team per new site,TWI,J03,Target Field,Minor: 20-yr capital fund,200.0,1.08625
+fine B=200 one team per new site,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=200 one team per new site,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=200 one team per new site,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=200 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=200 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=200 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=200 one team per new site,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=250 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=250 one team per new site,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=250 one team per new site,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=250 one team per new site,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=250 one team per new site,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=250 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=250 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=250 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=250 one team per new site,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=300 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=300 one team per new site,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=300 one team per new site,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=300 one team per new site,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=300 one team per new site,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=300 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=300 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=300 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=300 one team per new site,AUR,J45,Upper Harbor Terminal,New build,70.4415,1.175
+fine B=350 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=350 one team per new site,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=350 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=350 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=350 one team per new site,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=350 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=350 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=350 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=350 one team per new site,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=400 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=400 one team per new site,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=400 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=400 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=400 one team per new site,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=400 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=400 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=400 one team per new site,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=400 one team per new site,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=450 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=450 one team per new site,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=450 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=450 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=450 one team per new site,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=450 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=450 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=450 one team per new site,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=450 one team per new site,AUR,J45,Upper Harbor Terminal,New build,70.4415,1.175
+fine B=500 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=500 one team per new site,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=500 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=500 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=500 one team per new site,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=500 one team per new site,FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=500 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=500 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=500 one team per new site,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=550 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=550 one team per new site,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=550 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=550 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=550 one team per new site,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=550 one team per new site,FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=550 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=550 one team per new site,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=550 one team per new site,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=600 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=600 one team per new site,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=600 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=600 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=600 one team per new site,WIL,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=600 one team per new site,FRO,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=600 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=600 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=600 one team per new site,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=650 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=650 one team per new site,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=650 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=650 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=650 one team per new site,WIL,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=650 one team per new site,FRO,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=650 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=650 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=650 one team per new site,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=700 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=700 one team per new site,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=700 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=700 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=700 one team per new site,WIL,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=700 one team per new site,FRO,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=700 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=700 one team per new site,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=700 one team per new site,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=750 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=750 one team per new site,TWI,J27,Bloomington (SE of Mall of America),New build,702.15,1.345
+fine B=750 one team per new site,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=750 one team per new site,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=750 one team per new site,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=750 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=750 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=750 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=750 one team per new site,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=800 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=800 one team per new site,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=800 one team per new site,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=800 one team per new site,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=800 one team per new site,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=800 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=800 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=800 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=800 one team per new site,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=850 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=850 one team per new site,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=850 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=850 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=850 one team per new site,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=850 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=850 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=850 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=850 one team per new site,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=900 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=900 one team per new site,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=900 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=900 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=900 one team per new site,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=900 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=900 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=900 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=900 one team per new site,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=950 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=950 one team per new site,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=950 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=950 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=950 one team per new site,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=950 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=950 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=950 one team per new site,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=950 one team per new site,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1000 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1000 one team per new site,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1000 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1000 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1000 one team per new site,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1000 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1000 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1000 one team per new site,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=1000 one team per new site,AUR,J28,Bloomington (SE of Mall of America),New build,64.5525,1.175
+fine B=1050 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1050 one team per new site,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1050 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1050 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1050 one team per new site,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=1050 one team per new site,FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=1050 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1050 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1050 one team per new site,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1100 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1100 one team per new site,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1100 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1100 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1100 one team per new site,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=1100 one team per new site,FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=1100 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1100 one team per new site,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=1100 one team per new site,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1150 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1150 one team per new site,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1150 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1150 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1150 one team per new site,WIL,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=1150 one team per new site,FRO,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=1150 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1150 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1150 one team per new site,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1200 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1200 one team per new site,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1200 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1200 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1200 one team per new site,WIL,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=1200 one team per new site,FRO,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=1200 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1200 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1200 one team per new site,AUR,J28,Bloomington (SE of Mall of America),New build,64.5525,1.175
+fine B=1250 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1250 one team per new site,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1250 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1250 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1250 one team per new site,WIL,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=1250 one team per new site,FRO,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=1250 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1250 one team per new site,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=1250 one team per new site,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1300 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1300 one team per new site,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1300 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1300 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1300 one team per new site,WIL,J11,Grand Casino Arena,Full vision,425.5,1.13125
+fine B=1300 one team per new site,FRO,J11,Grand Casino Arena,Full vision,425.5,1.13125
+fine B=1300 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1300 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1300 one team per new site,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1350 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1350 one team per new site,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1350 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1350 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1350 one team per new site,WIL,J11,Grand Casino Arena,Full vision,425.5,1.13125
+fine B=1350 one team per new site,FRO,J11,Grand Casino Arena,Full vision,425.5,1.13125
+fine B=1350 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1350 one team per new site,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=1350 one team per new site,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1400 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1400 one team per new site,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1400 one team per new site,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=1400 one team per new site,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=1400 one team per new site,WIL,J26,Bloomington (SE of Mall of America),New build,611.55,1.175
+fine B=1400 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1400 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1400 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1400 one team per new site,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1450 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1450 one team per new site,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1450 one team per new site,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=1450 one team per new site,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=1450 one team per new site,WIL,J26,Bloomington (SE of Mall of America),New build,611.55,1.175
+fine B=1450 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1450 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1450 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1450 one team per new site,AUR,J48,Northtown Mall (Blaine),New build,67.38375,1.175
+fine B=1500 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1500 one team per new site,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1500 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1500 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1500 one team per new site,WIL,J26,Bloomington (SE of Mall of America),New build,611.55,1.175
+fine B=1500 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1500 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1500 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1500 one team per new site,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+joint B=500,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+joint B=500,TWI,J04,Target Field,Major renovation,226.5,1.1725
+joint B=500,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+joint B=500,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+joint B=500,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+joint B=500,FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+joint B=500,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+joint B=500,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+joint B=500,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+separate VIK B=500,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+separate VIK B=500,TWI,J02,Target Field,Status quo,0.0,1.0
+separate VIK B=500,WOL,J05,Target Center,Status quo,0.0,1.0
+separate VIK B=500,LYN,J05,Target Center,Status quo,0.0,1.0
+separate VIK B=500,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+separate VIK B=500,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+separate VIK B=500,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+separate VIK B=500,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+separate VIK B=500,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+separate TWI B=500,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+separate TWI B=500,TWI,J04,Target Field,Major renovation,226.5,1.1725
+separate TWI B=500,WOL,J05,Target Center,Status quo,0.0,1.0
+separate TWI B=500,LYN,J05,Target Center,Status quo,0.0,1.0
+separate TWI B=500,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+separate TWI B=500,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+separate TWI B=500,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+separate TWI B=500,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+separate TWI B=500,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+separate WOL B=500,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+separate WOL B=500,TWI,J02,Target Field,Status quo,0.0,1.0
+separate WOL B=500,WOL,J05,Target Center,Status quo,0.0,1.0
+separate WOL B=500,LYN,J05,Target Center,Status quo,0.0,1.0
+separate WOL B=500,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+separate WOL B=500,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+separate WOL B=500,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+separate WOL B=500,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+separate WOL B=500,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+separate LYN B=500,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+separate LYN B=500,TWI,J02,Target Field,Status quo,0.0,1.0
+separate LYN B=500,WOL,J05,Target Center,Status quo,0.0,1.0
+separate LYN B=500,LYN,J05,Target Center,Status quo,0.0,1.0
+separate LYN B=500,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+separate LYN B=500,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+separate LYN B=500,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+separate LYN B=500,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+separate LYN B=500,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+separate WIL B=500,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+separate WIL B=500,TWI,J02,Target Field,Status quo,0.0,1.0
+separate WIL B=500,WOL,J05,Target Center,Status quo,0.0,1.0
+separate WIL B=500,LYN,J05,Target Center,Status quo,0.0,1.0
+separate WIL B=500,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+separate WIL B=500,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+separate WIL B=500,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+separate WIL B=500,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+separate WIL B=500,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+separate FRO B=500,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+separate FRO B=500,TWI,J02,Target Field,Status quo,0.0,1.0
+separate FRO B=500,WOL,J05,Target Center,Status quo,0.0,1.0
+separate FRO B=500,LYN,J05,Target Center,Status quo,0.0,1.0
+separate FRO B=500,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+separate FRO B=500,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+separate FRO B=500,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+separate FRO B=500,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+separate FRO B=500,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+separate MNU B=500,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+separate MNU B=500,TWI,J02,Target Field,Status quo,0.0,1.0
+separate MNU B=500,WOL,J05,Target Center,Status quo,0.0,1.0
+separate MNU B=500,LYN,J05,Target Center,Status quo,0.0,1.0
+separate MNU B=500,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+separate MNU B=500,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+separate MNU B=500,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+separate MNU B=500,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+separate MNU B=500,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+separate GOP B=500,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+separate GOP B=500,TWI,J02,Target Field,Status quo,0.0,1.0
+separate GOP B=500,WOL,J05,Target Center,Status quo,0.0,1.0
+separate GOP B=500,LYN,J05,Target Center,Status quo,0.0,1.0
+separate GOP B=500,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+separate GOP B=500,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+separate GOP B=500,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+separate GOP B=500,GOP,J15,Williams Arena (UMN campus),New campus arena,200.0,1.175
+separate GOP B=500,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+separate AUR B=500,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+separate AUR B=500,TWI,J02,Target Field,Status quo,0.0,1.0
+separate AUR B=500,WOL,J05,Target Center,Status quo,0.0,1.0
+separate AUR B=500,LYN,J05,Target Center,Status quo,0.0,1.0
+separate AUR B=500,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+separate AUR B=500,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+separate AUR B=500,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+separate AUR B=500,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+separate AUR B=500,AUR,J45,Upper Harbor Terminal,New build,70.4415,1.175
+separate choices combined (needs B=496.9),VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+separate choices combined (needs B=496.9),TWI,J04,Target Field,Major renovation,226.5,1.1725
+separate choices combined (needs B=496.9),WOL,J05,Target Center,Status quo,0.0,1.0
+separate choices combined (needs B=496.9),LYN,J05,Target Center,Status quo,0.0,1.0
+separate choices combined (needs B=496.9),WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+separate choices combined (needs B=496.9),FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+separate choices combined (needs B=496.9),MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+separate choices combined (needs B=496.9),GOP,J15,Williams Arena (UMN campus),New campus arena,200.0,1.175
+separate choices combined (needs B=496.9),AUR,J45,Upper Harbor Terminal,New build,70.4415,1.175
+outing cap f=0.85,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+outing cap f=0.85,TWI,J04,Target Field,Major renovation,226.5,1.1725
+outing cap f=0.85,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+outing cap f=0.85,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+outing cap f=0.85,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+outing cap f=0.85,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+outing cap f=0.85,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+outing cap f=0.85,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+outing cap f=0.85,AUR,J45,Upper Harbor Terminal,New build,70.4415,1.175
+outing cap f=0.92,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+outing cap f=0.92,TWI,J04,Target Field,Major renovation,226.5,1.1725
+outing cap f=0.92,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+outing cap f=0.92,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+outing cap f=0.92,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+outing cap f=0.92,FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+outing cap f=0.92,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+outing cap f=0.92,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+outing cap f=0.92,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+outing cap f=1.0,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+outing cap f=1.0,TWI,J04,Target Field,Major renovation,226.5,1.1725
+outing cap f=1.0,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+outing cap f=1.0,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+outing cap f=1.0,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+outing cap f=1.0,FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+outing cap f=1.0,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+outing cap f=1.0,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+outing cap f=1.0,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+travel T0=20,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+travel T0=20,TWI,J04,Target Field,Major renovation,226.5,1.1725
+travel T0=20,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+travel T0=20,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+travel T0=20,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+travel T0=20,FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+travel T0=20,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+travel T0=20,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+travel T0=20,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+travel T0=30,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+travel T0=30,TWI,J04,Target Field,Major renovation,226.5,1.1725
+travel T0=30,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+travel T0=30,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+travel T0=30,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+travel T0=30,FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+travel T0=30,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+travel T0=30,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+travel T0=30,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+travel T0=40,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+travel T0=40,TWI,J04,Target Field,Major renovation,226.5,1.1725
+travel T0=40,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+travel T0=40,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+travel T0=40,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+travel T0=40,FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+travel T0=40,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+travel T0=40,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+travel T0=40,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+corrected=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+corrected=true,TWI,J04,Target Field,Major renovation,226.5,1.1725
+corrected=true,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+corrected=true,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+corrected=true,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+corrected=true,FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+corrected=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+corrected=true,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+corrected=true,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+corrected=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+corrected=false,TWI,J04,Target Field,Major renovation,226.5,1.1725
+corrected=false,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+corrected=false,LYN,J05,Target Center,Status quo,0.0,1.0
+corrected=false,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+corrected=false,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+corrected=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+corrected=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+corrected=false,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+draw=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+draw=true,TWI,J04,Target Field,Major renovation,226.5,1.1725
+draw=true,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+draw=true,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+draw=true,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+draw=true,FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+draw=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+draw=true,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+draw=true,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+draw=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+draw=false,TWI,J02,Target Field,Status quo,0.0,1.0
+draw=false,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+draw=false,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+draw=false,WIL,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+draw=false,FRO,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+draw=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+draw=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+draw=false,AUR,J45,Upper Harbor Terminal,New build,70.4415,1.175
+one team per new site=false,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+one team per new site=false,TWI,J04,Target Field,Major renovation,226.5,1.1725
+one team per new site=false,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+one team per new site=false,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+one team per new site=false,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+one team per new site=false,FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+one team per new site=false,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+one team per new site=false,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+one team per new site=false,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+one team per new site=true,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+one team per new site=true,TWI,J04,Target Field,Major renovation,226.5,1.1725
+one team per new site=true,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+one team per new site=true,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+one team per new site=true,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+one team per new site=true,FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+one team per new site=true,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+one team per new site=true,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+one team per new site=true,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+base B=500 (for binding.csv),VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+base B=500 (for binding.csv),TWI,J04,Target Field,Major renovation,226.5,1.1725
+base B=500 (for binding.csv),WOL,J06,Target Center,Minor renovation,74.0,1.04375
+base B=500 (for binding.csv),LYN,J06,Target Center,Minor renovation,74.0,1.04375
+base B=500 (for binding.csv),WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+base B=500 (for binding.csv),FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+base B=500 (for binding.csv),MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+base B=500 (for binding.csv),GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+base B=500 (for binding.csv),AUR,J12,Allianz Field,Status quo (shared),0.0,1.0

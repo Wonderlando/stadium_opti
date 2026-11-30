@@ -1,0 +1,200 @@
+# Scenario runs (HANDOFF.md "Runs") and the files in results/.
+
+using DataFrames, CSV, Plots
+
+const BASE_B = 500.0
+const FINE_BUDGETS = 0.0:50.0:1500.0
+
+# Collects one row per run (scenario_summary.csv) and one row per run × team (choices.csv).
+struct RunLog
+    summary::DataFrame
+    choices::DataFrame
+end
+RunLog() = RunLog(DataFrame(), DataFrame())
+
+"""
+Build, solve, check and log one run. `fixed` maps team index => option index (team-by-team runs).
+`f` is the outing-cap factor relative to potential demand; `T0` the travel sigmoid midpoint;
+`one_team` caps every candidate (new) site at one team.
+Returns (result, model).
+"""
+function run_case!(log::RunLog, data, run, group; B, corrected=true, draw=true,
+                   f=data.outing_cap_mult, T0=data.sigmoid_T0, one_team=false, fixed=Dict{Int,Int}())
+    t = T0 == data.sigmoid_T0 ? data.t : travel_cost(data; T0)
+    model = build_model(data; B, corrected, draw, Escale=f / data.outing_cap_mult, t, one_team_per_new_site=one_team)
+    for (k, j) in fixed
+        fix_choice!(model, k, j)
+    end
+    res = solve_model!(model, data)
+    check_solution(res, data; B, corrected, one_team_per_new_site=one_team)
+    log_result!(log, data, res; run, group, B, corrected, draw, f, T0, one_team)
+    return res, model
+end
+
+function log_result!(log::RunLog, data, res; run, group, B, corrected=true, draw=true,
+                     f=data.outing_cap_mult, T0=data.sigmoid_T0, one_team=false)
+    push!(log.summary, (; run, group, B, corrected, draw, outing_f=f, T0, one_team_per_new_site=one_team,
+        objective=res.objective, attendance=res.attendance, unmet=res.unmet, spend=res.spend,
+        budget_charged=res.budget_charged, solve_time_s=res.solve_time, mip_gap=res.gap))
+    for (k, j) in enumerate(res.choice)
+        push!(log.choices, (; run, team=data.teams[k], option=data.options[j], location=data.opt_place[j],
+            upgrade_level=data.opt_level[j], alpha=data.alpha[j], Q=data.Q[j]))
+    end
+end
+
+# ---- Run 1: budget sweep -------------------------------------------------------
+
+function budget_sweep!(log, data)
+    for (name, B) in data.budget_scenarios
+        res, _ = run_case!(log, data, "scenario: $name", "scenarios"; B)
+        B == 0 && check_zero_budget(res, data)
+    end
+    for draw in (true, false), B in FINE_BUDGETS
+        run_case!(log, data, "fine B=$(Int(B)) draw=$draw", draw ? "fine_sweep" : "fine_sweep_no_draw"; B, draw)
+    end
+    for B in FINE_BUDGETS
+        run_case!(log, data, "fine B=$(Int(B)) one team per new site", "fine_sweep_one_team"; B, one_team=true)
+    end
+    for group in ("fine_sweep", "fine_sweep_no_draw", "fine_sweep_one_team")
+        check_monotone(log.summary[log.summary.group .== group, :], group)
+    end
+end
+
+# A bigger budget can never raise the optimal objective (hard check). Attendance CAN fall: the
+# optimizer may trade fans for lower travel cost, so drops are warned about, not treated as errors.
+function check_monotone(sweep, group)
+    tol = 1e-6
+    all(diff(sweep.objective) .<= tol * maximum(sweep.objective)) ||
+        error("Objective increases with B in $group: $(sweep.objective)")
+    for n in 2:nrow(sweep)
+        if sweep.attendance[n] < sweep.attendance[n-1] * (1 - tol)
+            @warn "Attendance falls in $group from B=$(sweep.B[n-1]) to B=$(sweep.B[n])" sweep.attendance[n-1] sweep.attendance[n]
+        end
+    end
+end
+
+function check_zero_budget(res, data)
+    all(data.alpha[res.choice] .== 0) || error("B = 0 picked a costly option")
+    res.attendance <= sum(status_quo_demand(data)) + 1e-6 ||
+        error("B = 0 attendance $(res.attendance) exceeds status-quo demand")
+end
+
+# ---- Run 2: joint vs team-by-team ----------------------------------------------
+
+function joint_vs_separate!(log, data; B=BASE_B)
+    K = eachindex(data.teams)
+    joint, _ = run_case!(log, data, "joint B=$(Int(B))", "joint_vs_separate"; B)
+
+    # Each team alone: the others fixed at status quo, the full budget available to it.
+    separate = map(K) do k
+        fixed = Dict(k2 => data.status_quo[k2] for k2 in K if k2 != k)
+        res, _ = run_case!(log, data, "separate $(data.teams[k]) B=$(Int(B))", "joint_vs_separate"; B, fixed)
+        res.choice[k]
+    end
+
+    table = DataFrame(team=data.teams,
+        joint_option=data.options[joint.choice], joint_location=data.opt_place[joint.choice],
+        joint_level=data.opt_level[joint.choice], joint_alpha=data.alpha[joint.choice],
+        separate_option=data.options[separate], separate_location=data.opt_place[separate],
+        separate_level=data.opt_level[separate], separate_alpha=data.alpha[separate],
+        differs=joint.choice .!= separate)
+
+    combined = assess_combination(log, data, separate; B)
+    return table, combined
+end
+
+# Is the union of the team-by-team choices a feasible plan, and how does it score?
+function assess_combination(log, data, choice; B)
+    used = unique(choice)
+    cost = sum(data.alpha[used])
+    location_ok = all(count(in(data.J_l[l]), used) <= 1 for l in eachindex(data.locations))
+    hosting_ok = all(count(in(data.J_l[l]), choice) <= data.H[l] for l in eachindex(data.locations))
+    combined = (; cost, budget_ok=cost <= B + 1e-6, location_ok, hosting_ok, res=nothing)
+    if location_ok && hosting_ok
+        # Score the combined plan with the budget relaxed to its own cost, so we can compare it with joint.
+        model = build_model(data; B=cost)
+        foreach(((k, j),) -> fix_choice!(model, k, j), enumerate(choice))
+        res = solve_model!(model, data)
+        log_result!(log, data, res; run="separate choices combined (needs B=$(round(cost, digits=1)))",
+                    group="joint_vs_separate", B=cost)
+        combined = merge(combined, (; res))
+    end
+    return combined
+end
+
+# ---- Run 3: sensitivity at B = 500 ----------------------------------------------
+
+function sensitivity!(log, data; B=BASE_B)
+    for f in (0.85, data.outing_cap_mult, 1.0)
+        run_case!(log, data, "outing cap f=$f", "sens_outing_cap"; B, f)
+    end
+    for T0 in (20.0, data.sigmoid_T0, 40.0)
+        run_case!(log, data, "travel T0=$(Int(T0))", "sens_travel"; B, T0)
+    end
+    for corrected in (true, false)
+        run_case!(log, data, "corrected=$corrected", "sens_formulation"; B, corrected)
+    end
+    for draw in (true, false)
+        run_case!(log, data, "draw=$draw", "sens_draw"; B, draw)
+    end
+    for one_team in (false, true)
+        run_case!(log, data, "one team per new site=$one_team", "sens_site_rule"; B, one_team)
+    end
+end
+
+# ---- Outputs ----------------------------------------------------------------------
+
+# Budget, hosting and outing-cap constraints at the base case, with slack and a tight flag.
+function binding_table(model, data)
+    rows = DataFrame(constraint=String[], id=String[], lhs=Float64[], rhs=Float64[], slack=Float64[], tight=Bool[])
+    add(name, id, con) = begin
+        lhs, rhs = value(con), normalized_rhs(con)
+        push!(rows, (name, id, lhs, rhs, rhs - lhs, rhs - lhs < 1e-6))
+    end
+    add("budget (3)", "B", model[:budget])
+    foreach(l -> add("hosting (6)", data.locations[l], model[:hosting][l]), eachindex(data.locations))
+    foreach(i -> add("outing cap (7)", data.areas[i], model[:outing][i]), eachindex(data.areas))
+    return rows
+end
+
+function plot_attendance(summary, data, path)
+    on = summary[summary.group .== "fine_sweep", :]
+    off = summary[summary.group .== "fine_sweep_no_draw", :]
+    millions(v) = v ./ 1e6
+    p = plot(on.B, millions(on.attendance); label="With draw (corrected model)", color="#257de0",
+        lw=2, marker=:circle, ms=4, msw=0,
+        xlabel="Public budget B (\$M)", ylabel="Season attendance (millions)",
+        title="Total attendance vs. public budget", legend=:bottomright,
+        grid=:y, gridalpha=0.25, framestyle=:axes, size=(800, 480), dpi=150, left_margin=4Plots.mm,
+        bottom_margin=4Plots.mm)
+    plot!(p, off.B, millions(off.attendance); label="Without draw (old model)", color="#f47230",
+        lw=2, marker=:circle, ms=4, msw=0)
+    one = summary[summary.group .== "fine_sweep_one_team", :]
+    plot!(p, one.B, millions(one.attendance); label="With draw, one team per new site", color="#00b894",
+        lw=2, ls=:dash, marker=:diamond, ms=4, msw=0)
+    hline!(p, [millions(sum(data.E))]; label="Outing cap ΣEᵢ", color=:gray, ls=:dash, lw=1)
+    savefig(p, path)
+end
+
+function run_all(data; outdir=joinpath(@__DIR__, "..", "results"))
+    mkpath(outdir)
+    log = RunLog()
+
+    println("Run 1: budget sweep"); budget_sweep!(log, data)
+    println("Run 2: joint vs. team-by-team"); jvs, combined = joint_vs_separate!(log, data)
+    println("Run 3: sensitivity"); sensitivity!(log, data)
+
+    _, base = run_case!(log, data, "base B=$(Int(BASE_B)) (for binding.csv)", "binding"; B=BASE_B)
+
+    CSV.write(joinpath(outdir, "scenario_summary.csv"), log.summary)
+    CSV.write(joinpath(outdir, "choices.csv"), log.choices)
+    CSV.write(joinpath(outdir, "binding.csv"), binding_table(base, data))
+    CSV.write(joinpath(outdir, "joint_vs_separate.csv"), jvs)
+    plot_attendance(log.summary, data, joinpath(outdir, "attendance_vs_budget.png"))
+    export_map(data, log.summary, log.choices; outdir)
+
+    println("Combined team-by-team plan: cost \$$(round(combined.cost, digits=1))M, ",
+            "budget_ok=$(combined.budget_ok), location_ok=$(combined.location_ok), hosting_ok=$(combined.hosting_ok)")
+    println("Wrote $(nrow(log.summary)) runs to $outdir")
+    return log, jvs, combined
+end

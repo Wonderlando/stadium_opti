@@ -1,0 +1,76 @@
+# Results: Twin Cities venue MIP
+
+Reproduce with `julia --project run_all.jl` (about 4 min, 123 solves, HiGHS, MIP gap ≤ 1e-6 on every run). It also writes the interactive map in `map/` (open `map/index.html`). All numbers below come from the CSVs in this folder. Attendance is season attendance from the 7-county metro.
+
+## 1. What changes across budgets
+
+| B ($M) | What gets funded (corrected model, with draw) | Spend | Attendance | Objective |
+|---|---|---|---|---|
+| 0 | Nothing. Aurora moves to Allianz Field (free, closer) | 0 | 3,876,446 | 4,059,701 |
+| 200 | Twins minor (20-yr capital fund) | 200.0 | 4,000,258 | 3,966,112 |
+| 348 | Twins major renovation + Target Center minor (Wolves, Lynx) | 300.5 | 4,161,747 | 3,843,307 |
+| **500** | **+ Grand Casino Arena minor (Wild, Frost)** | **460.2** | **4,192,841** | **3,820,484** |
+| 750 | New Twins ballpark in Bloomington; everything else status quo | 702.1 | 4,299,569 | 3,656,418 |
+| 1000 | New Twins ballpark at Upper Harbor, Target Center minor, Gophers renovation, Aurora soccer stadium in Bloomington | 983.7 | 4,299,569 | 3,614,473 |
+
+- **The Twins are the first priority.** Their potential boost is the largest (Q = 1.345 for a new ballpark), so the first $226.5M (major renovation) raises attendance by about 248k. After that come the two shared arenas, where one renovation helps two teams.
+- **Attendance reaches the outing cap at B = 750.** From there ΣEᵢ = 4,299,569 is hit in every area, and extra money only lowers travel cost, by moving venues closer to fans (objective 3.66M → 3.53M at B = 1500).
+- **Attendance is not monotone in B.** At B = 700 the optimum is a new three-team arena at Upper Harbor (Wolves, Lynx, Wild), with the Twins reverting to status quo. Attendance falls 98k from B = 650. Travel cost falls by more than the unmet-fan penalty rises, so the objective still improves (3,797,661 → 3,773,206). The objective is non-increasing in B across the whole sweep, as it must be.
+- **Without the draw multiplier (old model), attendance is flat** at 3,876,446 for every B (orange line in `attendance_vs_budget.png`). Money then buys only travel savings, mainly an Aurora move to Upper Harbor. The draw-off runs also report spending on renovations that change nothing: the objective doesn't charge for spending, so these are ties.
+
+## 2. Does the outing cap bind?
+
+- **At B = 500: no.** None of the 53 areas is at its cap (total slack 106,728 trips). Raising f from 0.92 to 1.0 changes nothing at B = 500.
+- **At B ≥ 750: yes, in every area.** Attendance equals ΣEᵢ, so the cap is what stops further gains.
+- **Tightening to f = 0.85 matters even at B = 500.** Attendance falls to 3,972,428 and the plan shifts: the Gophers renovation and an Aurora move to Upper Harbor replace the Grand Casino renovation. Teams compete for the same capped trips, so where one team's money goes depends on the others.
+- **Other binding constraints at B = 500.** The budget isn't tight ($39.8M unused, because nothing useful fits). The hosting limits at L01–L06 are tight only because each existing venue is already full with its current tenants.
+
+## 3. Joint vs. team-by-team (B = 500)
+
+In the team-by-team runs, each team optimizes alone with the full $500M while the others stay at status quo (Aurora at TCO Stadium). **5 of 9 teams choose differently** (`joint_vs_separate.csv`):
+
+| Team | Joint | Team-by-team |
+|---|---|---|
+| Wolves, Lynx | Target Center minor renovation ($74M, shared) | Status quo |
+| Wild, Frost | Grand Casino Arena minor renovation ($159.7M, shared) | Status quo |
+| Gophers | Status quo | New campus arena ($200M) |
+| Aurora | Allianz Field (free) | New Upper Harbor soccer stadium ($70.4M) |
+| Twins, Vikings, MNUFC | same | same |
+
+Combining the team-by-team choices costs **$496.9M**. That fits the budget, and it satisfies the location and hosting limits. But it is a **worse plan**: objective 3,851,135 vs. 3,820,484 (+30,651), and attendance 4,150,734 vs. 4,192,841 (−42,107 fans per season).
+
+Why the decisions are interdependent:
+1. **Shared venues.** A renovation at Target Center or Grand Casino Arena serves two teams for one price. Neither team can justify it alone, and neither can take it while its partner stays at status quo, because a building has only one upgrade level (constraint 9). Part of this is built into the comparison, since the benchmark fixes partners at status quo, but it reflects the real situation: shared buildings need joint decisions.
+2. **Budget competition.** Alone, each team sees the whole budget, so the Gophers and Aurora buy upgrades that look good in isolation. Jointly the same money does more at the shared arenas.
+3. **Fan competition.** The outing cap means one team's gain partly comes from other teams' fans (see §2, f = 0.85).
+
+## 4. Sensitivity at B = 500
+
+| Run | Change vs. base | Attendance | Objective |
+|---|---|---|---|
+| Base (corrected, draw, f = 0.92, T0 = 30) | — | 4,192,841 | 3,820,484 |
+| Outing cap f = 0.85 | Gophers renovation + Aurora to Upper Harbor replace Grand Casino minor | 3,972,428 | 3,962,585 |
+| Outing cap f = 1.0 | none | 4,192,841 | 3,820,484 |
+| Travel T0 = 20 / 40 min | none (only the travel-cost level moves) | 4,192,841 | 4,408,211 / 3,027,189 |
+| Original formulation | Wolves renovate Target Center while the Lynx stay at status quo there; same split for Wild/Frost at Grand Casino | 4,179,213 | 3,830,893 |
+| Draw off | Attendance can't respond to money | 3,876,446 | 2,863,604* |
+
+\*The draw-off objective isn't comparable: it uses status-quo demand, so it has a different unmet-fan baseline.
+
+- **The original formulation produces exactly the problem the correction fixes.** It puts two teams in one building at different upgrade levels, because charging per team makes a shared renovation cost double.
+- **The B = 500 plan doesn't depend on the travel sigmoid midpoint.**
+
+## 5. One team per new site
+
+This variant (`one_team_per_new_site=true`) caps every candidate site at one team (Hₗ = 1). Existing venues keep their current tenants, so the Wolves and Lynx can still share Target Center, and the Wild and Frost can still share Grand Casino Arena. A full fine sweep was run under the rule (green line in `attendance_vs_budget.png`).
+
+- **At most budgets nothing changes,** including all named scenarios except $700M. The optimal plan never puts two teams at a new site at those budgets anyway.
+- **At B = 700 the rule removes the attendance dip.** Without sharing, the three-team Upper Harbor arena is not allowed. The money goes to renovations instead: Twins major, Target Center minor, Grand Casino Arena major (2026 plan), and the Gophers renovation. Attendance is 4,234,886, versus 4,125,743 with sharing (+109k). The objective is 15,994 worse, because fans travel farther.
+- **At B ≥ 1350 the rule costs 28k–37k in objective at the same attendance (the cap).** With sharing, the Wolves, Lynx and Wild move into one new Bloomington arena. Under the rule, only the Wild get it (B ≥ 1400), and the Wolves and Lynx stay at Target Center.
+- **Reading the result:** under this model, a shared new arena pays off only through travel savings, and only at budgets most proposals won't reach. Forbidding it gives up a little travel efficiency at high budgets and changes nothing at or below $650M.
+
+## Caveats
+
+- **Wild leaving St. Paul.** The B = 700 and B = 1500 plans move the Wild out of St. Paul (to Upper Harbor or Bloomington). The current eligibility matrix allows that. The `e_kj` tab notes that the owner has said the Wild won't leave, which could be imposed by editing `e_kj`.
+- **Aurora's status quo.** For the team-by-team benchmark, Aurora's status quo is TCO Stadium (J16), its current venue. At any budget, the joint model moves Aurora to Allianz Field at no cost.
+- **Deviation from the handoff.** "Attendance non-decreasing in B" is not a property of this model (see the B = 700 case). The code asserts the objective is non-increasing in B and logs a warning when attendance falls.
