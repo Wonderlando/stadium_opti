@@ -15,7 +15,7 @@
 \large A Budget-Constrained Venue-Location Model for Minnesota Professional and College Sports\\[4pt]
 \normalsize Project Proposal and Report}
 \author{Wentz \and Do}
-\date{November 2026}
+\date{December 2026}
 
 \begin{document}
 \maketitle
@@ -234,7 +234,7 @@ As a benchmark for the MIP we mimic a project-ranking process. Starting from the
 \section{Implementation}
 %=====================================================================
 
-The model is written in Julia with JuMP and solved with HiGHS. At $B = 500$ it has 7,070 variables (180 binary) and 7,304 constraints. All 226 runs (including 62 robust runs and 31 evaluations of ranked-list plans) solve to proven optimality with relative MIP gap at most $10^{-6}$; the median solve time is 0.2\,s and the longest is 11\,s. One command (\texttt{julia --project run\_all.jl}, about five minutes) loads and validates the workbook, runs every scenario, and writes all tables, charts, an interactive map and a small results website. The code asserts the sanity checks below on every run and fails loudly if any is violated:
+The model is written in Julia with JuMP and solved with HiGHS. At $B = 500$ it has 7,070 variables (180 binary) and 7,304 constraints. All 226 runs (including 72 with the robust budget, i.e.\ the $\Gamma$ sweep and two full budget sweeps at $\Gamma = 1$, and 31 evaluations of ranked-list plans) solve to proven optimality with relative MIP gap at most $10^{-6}$; the median solve time is 0.2\,s and the longest is 11\,s. One command (\texttt{julia --project run\_all.jl}, about five minutes) loads and validates the workbook, runs every scenario, and writes all tables, charts, an interactive map and a small results website. The code asserts the sanity checks below on every run and fails loudly if any is violated:
 \begin{itemize}
   \item dimensions (53/59/9/25) and identifiers agree across all tabs, and $t_{ij}$ matches the sigmoid of $\text{Time}_{il}$;
   \item $\sum_i E_i = 0.92 \sum_{i,k} d_{ik}$, $E_i$ exceeds status-quo demand in every area, and $m_{kj} \in [0,1]$ with $\max_j m_{kj} = 1$;
@@ -244,6 +244,9 @@ The model is written in Julia with JuMP and solved with HiGHS. At $B = 500$ it h
   \item in robust runs, the worst-case cost of the chosen plan (nominal cost plus its $\Gamma$ largest overruns) is at most $B$;
   \item the ranked-list plan never has a lower objective than the MIP at the same budget.
 \end{itemize}
+
+\paragraph{Interactive map and results website.}
+The run also exports a self-contained interactive map of the Twin Cities (OpenStreetMap basemap) and a small static website around it. On the map, a slider moves through the \$0--1.5B budget sweep in \$50M steps, and three toggles choose which sweep is shown: the site rule (sharing allowed or one team per new site), cost overruns (ignored or protected with $\Gamma = 1$), and the planner (the optimal MIP plan or the ranked list). The map shows which option each venue uses, arrows for teams that relocate, and the 53 demand areas; a side panel lists the plan by team, the attendance, spend and objective, and a small attendance-versus-budget chart that overlays the alternative settings. The website's landing page links the map and the rendered results write-up, shows the attendance and ranked-list charts, and offers every CSV for download. Because the site is static, a three-instruction \texttt{Dockerfile} (a Caddy file server) deploys it on Railway directly from the repository.
 
 %=====================================================================
 \section{Results}
@@ -350,7 +353,7 @@ One team per new site & none at this budget & 4,192,841 & 3,820,484 \\
 
 \subsection{One team per new site}
 
-Forbidding shared new venues changes the optimal plan only at \$700M and at \$1,350M and above. At \$700M the three-team Upper Harbor arena is replaced by renovations (Twins major, Target Center minor, Grand Casino Arena 2026 plan, Gophers renovation). Attendance is 4,234,886, 109,000 higher than with sharing, while the objective is 15,994 worse because fans travel farther. At \$1,350M sharing builds a Twins ballpark in Bloomington and a three-team arena in Brooklyn Park; under the rule the Twins get a ballpark at Upper Harbor and the arenas are renovated instead. From \$1,400M sharing puts the Wolves, Lynx and Wild in one new Bloomington arena, while under the rule only the Wild get it. In all of these cases attendance is the same (at the cap) and the objective is 28,000--38,000 worse. Under this model a shared new arena pays off only through travel savings and only at budgets larger than current proposals.
+Forbidding shared new venues changes the optimal plan only at \$700M and at \$1,350M and above. At \$700M the three-team Upper Harbor arena is replaced by renovations (Twins major, Target Center minor, Grand Casino Arena 2026 plan, Gophers renovation). Attendance is 4,234,886, 109,000 higher than with sharing, while the objective is 15,994 worse because fans travel farther. At \$1,350M sharing builds a Twins ballpark in Bloomington and a three-team arena in Brooklyn Park; under the rule the Twins get a ballpark at Upper Harbor and the arenas are renovated instead. From \$1,400M sharing puts the Wolves, Lynx and Wild in one new Bloomington arena, while under the rule only the Wild get it. In all of these cases attendance is the same (at the cap) and the objective is 28,000--38,000 worse. Under this model a shared new arena pays off only through travel savings: at \$700M it costs attendance, and from \$1,350M it leaves attendance unchanged.
 
 \subsection{Robust budget against cost overruns (RQ4)}
 
@@ -376,7 +379,7 @@ $B$ & $\Gamma$ & Funded options & Worst-case cost & Attendance & $\Delta$ object
 
 At \$500M, protection is almost free. The nominal plan survives any two overruns. Only full protection ($\Gamma \ge 3$) swaps the minor Grand Casino Arena renovation for the Gophers' Williams Arena renovation and a new Aurora stadium. That swap costs 15,380 fans and 0.26\% in objective. At \$750M, the nominal plan's single \$702M Bloomington ballpark would cost \$843M after a 20\% overrun. So even $\Gamma = 1$ replaces it with four renovations (Twins, Target Center, Grand Casino Arena 2026 plan, Gophers). Their worst case stays under \$730M with every project over. The price of robustness is 64,684 fans (1.5\%) and 3.6\% in objective. The plan does not change for any $\Gamma \ge 1$. Robustness therefore favors a portfolio of renovations over one large new build, because the largest single overrun is what the budget set protects against first.
 
-We also repeated the full \$0--1,500M sweep at $\Gamma = 1$ (shown on the interactive map). Protection acts much like a budget cut. At most budgets the protected optimum has exactly the objective of the unprotected optimum \$50M lower (below \$650M) or \$100--150M lower (from \$850M, where plans include a new ballpark whose 20\% overrun alone is \$140--154M). Attendance reaches the outing cap at \$850M instead of \$750M. Protection also removes the \$700M attendance dip: the three-team Upper Harbor arena (\$670M, worst case \$804M) no longer fits, and the four-renovation plan is chosen instead.
+We also repeated the full \$0--1,500M sweep at $\Gamma = 1$ (shown on the interactive map). Protection acts much like a budget cut. Up to \$650M it costs nothing at about half the budgets, and at the rest the protected optimum has exactly the objective of the unprotected optimum \$50M lower. From \$850M the equivalent cut is \$100--200M, usually \$150M, close to the 20\% overrun on a new ballpark (\$140--154M), which every plan in that range includes. Between \$550M and \$800M the protected plans match no unprotected plan exactly. Attendance reaches the outing cap at \$850M instead of \$750M. Protection also removes the \$700M attendance dip: the three-team Upper Harbor arena (\$670M, worst case \$804M) no longer fits, and the four-renovation plan is chosen instead.
 
 \subsection{Optimization versus a ranked list (RQ5)}
 
@@ -411,7 +414,7 @@ The Twins' major renovation has the highest benefit per dollar of any project, s
 At \$700M the optimum puts the Wolves, Lynx and Wild in one new arena at Upper Harbor. Scored one team at a time against the status quo, none of those moves is worth its share of the cost, so the ranked list never builds it and funds four renovations instead. This is the same interdependence that drives the joint-versus-separate gap in RQ2.
 
 \paragraph{What this means for the case for optimization.}
-A planning process that ranks projects by benefit per dollar, which is close to how such decisions are usually prioritized, loses 14--35\% of the achievable benefit at every budget from \$750M, which is the range currently under discussion, and no amount of extra money fixes it. The MIP avoids both failure modes because it chooses the whole portfolio at once. It also proves its plan is optimal, so the size of any heuristic's shortfall can be measured at all, and it absorbs new requirements (cost-overrun protection, one team per new site, keeping the Wild in St.~Paul) as one-line constraints, whereas a ranking process would need case-by-case adjustments.
+A planning process that ranks projects by benefit per dollar, which is close to how such decisions are usually prioritized, loses 14--35\% of the achievable benefit at every budget from \$750M, where the optimal plans build a new ballpark, and no amount of extra money fixes it. The MIP avoids both failure modes because it chooses the whole portfolio at once. It also proves its plan is optimal, so the size of any heuristic's shortfall can be measured at all, and it absorbs new requirements (cost-overrun protection, one team per new site, keeping the Wild in St.~Paul) as one-line constraints, whereas a ranking process would need case-by-case adjustments.
 
 %=====================================================================
 \section{Discussion and limitations}
@@ -420,6 +423,7 @@ A planning process that ranks projects by benefit per dollar, which is close to 
 \begin{itemize}
   \item \textbf{Assumptions that matter most.} The renovation boost shares ($\rho$), the metro share and demand uplift, the outing-cap factor, and the site cost multipliers and infrastructure adders are assumptions without direct sources. The outing cap and draw shares change the plan; the travel-cost midpoint does not at \$500M.
   \item \textbf{Cost uncertainty is assumed, not estimated.} The overrun sizes (10\% and 20\%) are illustrative. The robust results show which plans are fragile, not how likely an overrun is.
+  \item \textbf{The ranked list is a stylized stand-in} for real prioritization, which also involves negotiation, sequencing over years and political constraints. It is scored with the model's own objective, which favors it; a process using cruder benefit estimates would likely do worse.
   \item \textbf{Static demand.} The quality boost is the published opening-period effect and does not decay; a multi-year horizon would shrink the value of new builds relative to renovations.
   \item \textbf{Travel.} Times are driving times with a uniform congestion factor; transit access, which matters downtown, is not modeled. Area centroids are approximate.
   \item \textbf{Eligibility encodes politics only partly.} The Wild's owner has said the team will not leave St.~Paul, but the current eligibility matrix allows it (the \$700M plan and every plan from \$1.35B move the Wild). Imposing it is a one-cell change per option.
