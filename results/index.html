@@ -22,6 +22,7 @@ a { color:var(--accent); }
 img { max-width:100%; border:1px solid var(--line); border-radius:10px; background:#fff; }
 table { border-collapse:collapse; font-size:.9rem; margin:12px 0; display:block; overflow-x:auto; }
 th, td { border-bottom:1px solid var(--line); padding:6px 10px; text-align:left; }
+td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
 code { font-family:var(--font-data); font-size:.88em; }
 </style></head>
 <body><main>
@@ -35,11 +36,26 @@ given a public budget, to maximize metro attendance net of travel burden.</p>
   Budget sweep, joint vs. team-by-team, sensitivity, and the robust budget.</a>
 <h2>Attendance vs. public budget</h2>
 <img src="attendance_vs_budget.png" alt="Season attendance versus public budget, with and without the draw term">
+<h2>Does optimization beat simpler planners?</h2>
+<p>Two heuristics start from today's venues. <b>Greedy</b> re-scores every possible change after each step and
+takes the biggest improvement. <b>Ranked list</b> scores each change once, then funds them in order of gain per
+$M while the budget lasts, like a typical project-ranking process. Gaps are measured against the improvement
+public money can buy (not the whole objective, most of which no plan can change) and as the extra budget a
+heuristic needs to do as well as the optimal plan. Every budget is in
+<a href="baselines_vs_optimal.csv">baselines_vs_optimal.csv</a>; the map's "Planner" toggle shows the plans.</p>
+<img src="baselines_vs_optimal.png" alt="Share of the achievable improvement lost by each heuristic, by budget">
+<table><tr><th>Planner</th><th class="num">Optimal at</th><th class="num">Worst improvement lost</th>
+<th>Extra budget needed to match</th></tr>
+<tr><td>Greedy</td><td class="num">25 of 31</td><td class="num">10.8%</td><td>up to $70M</td></tr>
+<tr><td>Ranked list</td><td class="num">12 of 31</td><td class="num">34.9%</td><td>up to $110M; not even with $500M more at 16 budgets</td></tr>
+</table>
+
 <h2>Data downloads</h2>
 <ul>
 <li><a href="scenario_summary.csv" download>scenario_summary.csv</a> — One row per model run</li>
 <li><a href="choices.csv" download>choices.csv</a> — Chosen option per run and team</li>
 <li><a href="robust_summary.csv" download>robust_summary.csv</a> — Robust budget Γ sweep</li>
+<li><a href="baselines_vs_optimal.csv" download>baselines_vs_optimal.csv</a> — Greedy and ranked-list planners vs. optimal at every budget</li>
 <li><a href="joint_vs_separate.csv" download>joint_vs_separate.csv</a> — Joint vs. team-by-team plans at $500M</li>
 <li><a href="binding.csv" download>binding.csv</a> — Budget, hosting and outing-cap slack at $500M</li>
 <li><a href="report.tex" download>report.tex</a> — Project report (LaTeX)</li>

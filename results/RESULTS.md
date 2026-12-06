@@ -1,6 +1,6 @@
 # Results: Twin Cities venue MIP
 
-Reproduce with `julia --project run_all.jl` (about 4 min, 195 solves, HiGHS, MIP gap ≤ 1e-6 on every run). It also writes the interactive map in `map/` (open `map/index.html`). All numbers below come from the CSVs in this folder. Attendance is season attendance from the 7-county metro.
+Reproduce with `julia --project run_all.jl` (about 5 min, 257 solves, HiGHS, MIP gap ≤ 1e-6 on every run). It also writes the interactive map in `map/` and the results site (`index.html`). All numbers below come from the CSVs in this folder. Attendance is season attendance from the 7-county metro.
 
 ## 1. What changes across budgets
 
@@ -10,7 +10,7 @@ Reproduce with `julia --project run_all.jl` (about 4 min, 195 solves, HiGHS, MIP
 | 200 | Twins minor (20-yr capital fund) | 200.0 | 4,000,258 | 3,966,112 |
 | 348 | Twins major renovation + Target Center minor (Wolves, Lynx) | 300.5 | 4,161,747 | 3,843,307 |
 | **500** | **+ Grand Casino Arena minor (Wild, Frost)** | **460.2** | **4,192,841** | **3,820,484** |
-| 750 | New Twins ballpark in Bloomington; everything else status quo | 702.1 | 4,299,569 | 3,656,418 |
+| 750 | New Twins ballpark in Bloomington; everything else status quo | 702.2 | 4,299,569 | 3,656,418 |
 | 1000 | New Twins ballpark at Upper Harbor, Target Center minor, Gophers renovation, Aurora soccer stadium in Bloomington | 983.7 | 4,299,569 | 3,614,473 |
 
 - **The Twins are the first priority.** Their potential boost is the largest (Q = 1.345 for a new ballpark), so the first $226.5M (major renovation) raises attendance by about 248k. After that come the two shared arenas, where one renovation helps two teams.
@@ -66,7 +66,7 @@ This variant (`one_team_per_new_site=true`) caps every candidate site at one tea
 
 - **At most budgets nothing changes,** including all named scenarios except $700M. The optimal plan never puts two teams at a new site at those budgets anyway.
 - **At B = 700 the rule removes the attendance dip.** Without sharing, the three-team Upper Harbor arena is not allowed. The money goes to renovations instead: Twins major, Target Center minor, Grand Casino Arena major (2026 plan), and the Gophers renovation. Attendance is 4,234,886, versus 4,125,743 with sharing (+109k). The objective is 15,994 worse, because fans travel farther.
-- **At B ≥ 1350 the rule costs 28k–37k in objective at the same attendance (the cap).** With sharing, the Wolves, Lynx and Wild move into one new Bloomington arena. Under the rule, only the Wild get it (B ≥ 1400), and the Wolves and Lynx stay at Target Center.
+- **At B ≥ 1350 the rule costs 28k–38k in objective at the same attendance (the cap).** With sharing, B = 1350 builds a Twins ballpark in Bloomington and a three-team arena (Wolves, Lynx, Wild) in Brooklyn Park; under the rule, the Twins get a ballpark at Upper Harbor and the arenas are renovated instead (Target Center minor, Grand Casino Arena full vision, Gophers). From B = 1400, sharing puts the Wolves, Lynx and Wild in one new Bloomington arena; under the rule only the Wild get it, and the Wolves and Lynx stay at Target Center.
 - **Reading the result:** under this model, a shared new arena pays off only through travel savings, and only at budgets most proposals won't reach. Forbidding it gives up a little travel efficiency at high budgets and changes nothing at or below $650M.
 
 ## 6. Robust budget: cost overruns
@@ -83,12 +83,33 @@ Budget constraint (3) is made robust to public cost overruns with the Bertsimas�
 
 - **At $500M, protection is almost free.** The nominal plan (Twins major renovation, Target Center minor, Grand Casino Arena minor) survives any two overruns: $498.8M worst case. It would reach $506.2M if all three ran over. At Γ ≥ 3 the Wild/Frost's minor Grand Casino Arena renovation drops out. The Gophers' Williams Arena renovation and a new Aurora stadium at Upper Harbor come in. That costs 15,380 fans (−0.4%) and 0.26% in objective.
 - **At $750M, a single overrun breaks the nominal plan.** The Bloomington ballpark for the Twins ($702.2M) would cost $842.6M if it ran 20% over. With Γ ≥ 1 the model funds four renovations instead: Twins major, Target Center minor, Grand Casino Arena 2026 plan, and Gophers. That plan's worst case is at most $729.3M, even with every project over. It gives up 64,684 fans (−1.5%) and 3.6% in objective. It is the same plan the one-team-per-new-site rule picks at B = 700.
-- **On the map,** the "Cost overruns" toggle switches to a fine sweep at Γ = 1 ($0–1,500M, both site rules). Protection also removes the $700M attendance dip: the shared Upper Harbor arena no longer fits, so the plan is the four-renovation one (4,234,886 fans).
+- **On the map,** the "Cost overruns" toggle switches to a fine sweep at Γ = 1 ($0–1,500M, both site rules). Protection also removes the $700M attendance dip: the shared Upper Harbor arena no longer fits, so the plan is the four-renovation one (4,234,886 fans). Across the sweep, protection acts like a budget cut: at most budgets the protected optimum has the same objective as the unprotected optimum $50M lower (below $650M) or $100–150M lower (from $850M, where plans include a new ballpark whose 20% overrun is $140–154M). Attendance reaches the cap at $850M instead of $750M.
 - **What drives this:** one big new build carries a large single-project risk. A portfolio of renovations has smaller, lower-variance overruns. Robustness therefore favors renovations, and the plan barely depends on Γ once Γ ≥ 1.
+
+## 7. Does optimization beat simpler planners?
+
+`src/baselines.jl` builds two heuristic plans at every fine-sweep budget (sharing allowed, overruns ignored). Both start from the status quo and apply *changes*: a change moves one team to one eligible option, and teams already at that option's location move with it, so co-tenants upgrade together. Every candidate plan must fit the budget, hosting limits and one facility per location. Each plan is scored exactly: venue choices are fixed and fan flows re-optimized with an LP. So any gap comes from the search, not from a cruder objective.
+
+- **Greedy:** after each step, re-score every possible change and take the biggest improvement; stop when nothing helps. This is a strong heuristic, since it re-solves the fan-flow LP thousands of times.
+- **Ranked list:** score each change once against the status quo, rank by gain per $M, then fund down the list while money lasts (each team changes at most once). This is how project-ranking processes typically work.
+
+**How to read the gaps.** About 3.5M of the 4.06M objective at B = 0 is a floor no plan can remove: fans who won't come at any venue, plus unavoidable travel. A gap as a % of the whole objective therefore always looks tiny. We report it two other ways: the **share of the achievable improvement lost** (the gap divided by how much the optimum improves on the B = 0 optimum), and the **extra budget** a heuristic needs before its plan is as good as the optimum, searched in $10M steps up to +$500M. Full table: `baselines_vs_optimal.csv`; chart: `baselines_vs_optimal.png`; on the map, the "Planner" toggle.
+
+| Planner | Optimal at | Worst improvement lost | Typical loss, B ≥ $750M | Extra budget to match |
+|---|---:|---:|---:|---|
+| Greedy | 25 of 31 budgets | 10.8% (B = 700) | 0–6% | $10–70M where it misses |
+| Ranked list | 12 of 31 | 34.9% (B = 800) | 14–35% | $10–110M below $750M; **never** (even +$500M) at all 16 budgets from $750M |
+
+For comparison, the team-by-team plan at $500M (Section 3) loses 12.8% of the achievable improvement, although its gap is only 0.80% of the objective.
+
+- **The ranked list locks in early wins.** The Twins' major renovation has the best gain per dollar (826 per $M), so it is funded first and the Twins can't change again. Every optimal plan from $750M up builds a new Twins ballpark instead; the ranked list never can, so extra money cannot close the gap. It spends the remainder on the Grand Casino Arena full vision ($750–900M) or a new arena (Bloomington at $950M, Upper Harbor from $1,000M).
+- **Greedy misses in two ways.** (a) It commits early to the single biggest improvement, usually a large Grand Casino Arena project (J10 or J11), after which the cheaper combination the optimum uses no longer fits (B = 550, 1100–1250). (b) It can't reach multi-team relocations. Moving the Wolves, Lynx and Wild into one new arena takes several moves, and the first of them makes the objective worse on its own (B = 700, 1350).
+- **At B = 700 greedy draws 91,609 more fans than the optimum.** The optimum gives them up because its shared arena saves more in travel than the unmet-fan penalty charges, so this gap depends on how q weighs lost fans against travel.
+- **The case for the MIP.** A realistic ranking process loses 14–35% of the achievable benefit at every budget from $750M, and no amount of extra money fixes it. A purpose-built greedy gets much closer, but only the MIP can show that (it proves the optimum), and the MIP absorbs new rules (overrun protection, one team per site, the Wild staying in St. Paul) as one-line constraints, where a heuristic would need new move rules for each.
 
 ## Caveats
 
-- **Wild leaving St. Paul.** The B = 700 and B = 1500 plans move the Wild out of St. Paul (to Upper Harbor or Bloomington). The current eligibility matrix allows that. The `e_kj` tab notes that the owner has said the Wild won't leave, which could be imposed by editing `e_kj`.
+- **Wild leaving St. Paul.** The B = 700 plan and every plan from B = 1350 move the Wild out of St. Paul (to Upper Harbor, Brooklyn Park or Bloomington). The current eligibility matrix allows that. The `e_kj` tab notes that the owner has said the Wild won't leave, which could be imposed by editing `e_kj`.
 - **Aurora's status quo.** For the team-by-team benchmark, Aurora's status quo is TCO Stadium (J16), its current venue. At any budget, the joint model moves Aurora to Allianz Field at no cost.
 - **Robust `budget_charged`.** For robust runs, `budget_charged` in `scenario_summary.csv` is the dual bound. It can exceed the true worst case because nothing pushes p and r down. Use `worst_case_spend`, which is computed exactly from the plan.
 - **Deviation from the handoff.** "Attendance non-decreasing in B" is not a property of this model (see the B = 700 case). The code asserts the objective is non-increasing in B and logs a warning when attendance falls.

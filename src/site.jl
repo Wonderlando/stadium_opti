@@ -1,12 +1,13 @@
 # Static results site: results/index.html (hub) and results/results.html (RESULTS.md rendered).
 # Served as-is by the Dockerfile at the repo root (Railway).
 
-using Markdown
+using Markdown, CSV, DataFrames
 
 const SITE_FILES = [  # (file in results/, what it is)
     ("scenario_summary.csv", "One row per model run"),
     ("choices.csv", "Chosen option per run and team"),
     ("robust_summary.csv", "Robust budget Γ sweep"),
+    ("baselines_vs_optimal.csv", "Greedy and ranked-list planners vs. optimal at every budget"),
     ("joint_vs_separate.csv", "Joint vs. team-by-team plans at \$500M"),
     ("binding.csv", "Budget, hosting and outing-cap slack at \$500M"),
     ("report.tex", "Project report (LaTeX)"),
@@ -33,6 +34,7 @@ a { color:var(--accent); }
 img { max-width:100%; border:1px solid var(--line); border-radius:10px; background:#fff; }
 table { border-collapse:collapse; font-size:.9rem; margin:12px 0; display:block; overflow-x:auto; }
 th, td { border-bottom:1px solid var(--line); padding:6px 10px; text-align:left; }
+td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
 code { font-family:var(--font-data); font-size:.88em; }
 """
 
@@ -46,6 +48,37 @@ page(title, body) = """
 $body
 </main></body></html>
 """
+
+# Optimal vs. the two heuristic planners: chart plus one summary row per planner; empty if no CSV.
+function baselines_section(outdir)
+    path = joinpath(outdir, "baselines_vs_optimal.csv")
+    isfile(path) || return ""
+    t = CSV.read(path, DataFrame)
+    function summary_row(name, label)
+        lost, extra = t[!, "$(name)_lost_share_pct"], t[!, "$(name)_extra_budget"]
+        matched = count(<=(1e-6), t[!, "$(name)_gap_pct"])
+        never = count(ismissing, extra)
+        worst_extra = maximum(skipmissing(extra); init=0.0)
+        extra_text = "up to \$$(round(Int, worst_extra))M" * (never > 0 ? "; not even with \$500M more at $never budgets" : "")
+        return "<tr><td>$label</td><td class=\"num\">$matched of $(nrow(t))</td>" *
+               "<td class=\"num\">$(round(maximum(lost), digits=1))%</td><td>$extra_text</td></tr>"
+    end
+    return """
+    <h2>Does optimization beat simpler planners?</h2>
+    <p>Two heuristics start from today's venues. <b>Greedy</b> re-scores every possible change after each step and
+    takes the biggest improvement. <b>Ranked list</b> scores each change once, then funds them in order of gain per
+    \$M while the budget lasts, like a typical project-ranking process. Gaps are measured against the improvement
+    public money can buy (not the whole objective, most of which no plan can change) and as the extra budget a
+    heuristic needs to do as well as the optimal plan. Every budget is in
+    <a href="baselines_vs_optimal.csv">baselines_vs_optimal.csv</a>; the map's "Planner" toggle shows the plans.</p>
+    <img src="baselines_vs_optimal.png" alt="Share of the achievable improvement lost by each heuristic, by budget">
+    <table><tr><th>Planner</th><th class="num">Optimal at</th><th class="num">Worst improvement lost</th>
+    <th>Extra budget needed to match</th></tr>
+    $(summary_row("greedy", "Greedy"))
+    $(summary_row("ranked", "Ranked list"))
+    </table>
+    """
+end
 
 function hub_body(outdir)
     files = join(("<li><a href=\"$f\" download>$f</a> — $desc</li>" for (f, desc) in SITE_FILES
@@ -61,6 +94,7 @@ function hub_body(outdir)
       Budget sweep, joint vs. team-by-team, sensitivity, and the robust budget.</a>
     <h2>Attendance vs. public budget</h2>
     <img src="attendance_vs_budget.png" alt="Season attendance versus public budget, with and without the draw term">
+    $(baselines_section(outdir))
     <h2>Data downloads</h2>
     <ul>
     $files

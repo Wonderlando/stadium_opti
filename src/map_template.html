@@ -65,6 +65,7 @@ header p { margin: 6px 0 0; color: var(--muted); max-width: 70ch; }
 .team-btn { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px; font-family: var(--font-data); }
 .chip-btn:hover, .seg button:hover, .team-btn:hover { border-color: var(--muted); }
 .chip-btn[aria-pressed="true"], .seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.chip-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .team-btn[aria-pressed="true"] { border-color: var(--reno); box-shadow: inset 0 0 0 1px var(--reno); background: var(--highlight); }
 button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .row-label { font-size: 0.8rem; color: var(--muted); margin-right: 4px; }
@@ -136,7 +137,7 @@ footer { font-size: 0.78rem; color: var(--muted); }
   <header>
     <div class="eyebrow">Venue MIP · corrected model with draw · fine budget sweep</div>
     <h1>Where each team plays as public money grows</h1>
-    <p>Drag the budget to see the optimal plan at each level from $0 to $1.5B, switch the site rule to forbid shared new venues, and protect the budget against cost overruns (any one funded project running 10% over for a renovation, 20% for a new build). Pick a team to follow it. Venue colour shows what is funded, arrows show teams moving from their current venue, and shaded bubbles are the 53 demand areas sized by population.</p>
+    <p>Drag the budget to see the optimal plan at each level from $0 to $1.5B, switch the site rule to forbid shared new venues, and protect the budget against cost overruns (any one funded project running 10% over for a renovation, 20% for a new build), or compare with two simpler planners. Pick a team to follow it. Venue colour shows what is funded, arrows show teams moving from their current venue, and shaded bubbles are the 53 demand areas sized by population.</p>
   </header>
 
   <section class="controls" aria-label="Budget and teams">
@@ -145,6 +146,7 @@ footer { font-size: 0.78rem; color: var(--muted); }
       <input id="budget" type="range" min="0" max="1500" step="50" value="500">
     </div>
     <div class="chips" id="scenarios"><span class="row-label">Scenarios:</span></div>
+    <div class="chips" id="planners" role="group" aria-label="Planner"><span class="row-label">Planner:</span></div>
     <div class="chips" id="rules" role="group" aria-label="Site rule"><span class="row-label">Site rule:</span></div>
     <div class="chips" id="overruns" role="group" aria-label="Cost overruns"><span class="row-label">Cost overruns:</span></div>
     <div class="chips" id="teamPicker" role="group" aria-label="Highlight a team"><span class="row-label">Follow a team:</span></div>
@@ -207,8 +209,14 @@ footer { font-size: 0.78rem; color: var(--muted); }
     : `<span class="badge" aria-hidden="true">${esc(id)}</span>`;
 
   const SCEN = [[0, 'No public money'], [200, 'Wild state ask'], [500, 'Base case'], [750, 'Two major projects'], [1000, 'Generous'], [1500, 'Sweep max']];
-  const state = { B: 500, view: 'metro', team: null, areas: true, rule: 'shared', overrun: 'nominal' };
-  const key = (rule = state.rule, overrun = state.overrun) => `${rule}|${overrun}`;
+  const state = { B: 500, view: 'metro', team: null, areas: true, rule: 'shared', overrun: 'nominal', planner: 'optimal' };
+  // Heuristic planners (greedy, ranked list) exist only for "sharing allowed, overruns ignored".
+  const heuristic = () => state.planner !== 'optimal';
+  const key = (rule = state.rule, overrun = state.overrun) => heuristic() ? state.planner : `${rule}|${overrun}`;
+  const PLANNER_NOTE = {
+    greedy: 'Orange: greedy planner (from the status quo, take the affordable change that improves the objective most, re-score, repeat).',
+    ranked: 'Orange: ranked-list planner (score every change once against the status quo, fund in order of gain per $M while it fits).',
+  };
   const byB = () => byBudget[key()];
   const RULE_NOTE = {
     shared: 'The dip at $700M is real: a new three-team arena at Upper Harbor cuts travel cost by more than the lost fans cost.',
@@ -257,6 +265,8 @@ footer { font-size: 0.78rem; color: var(--muted); }
   }
   const ruleBox = document.getElementById('rules');
   const overrunBox = document.getElementById('overruns');
+  const plannerBox = document.getElementById('planners');
+  chipRow(plannerBox, D.planners, 'planner');
   chipRow(ruleBox, D.rules, 'rule');
   chipRow(overrunBox, D.overruns, 'overrun');
   const viewBtns = document.getElementById('views');
@@ -450,6 +460,11 @@ footer { font-size: 0.78rem; color: var(--muted); }
     viewBtns.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === state.view));
     ruleBox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === state.rule));
     overrunBox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === state.overrun));
+    plannerBox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === state.planner));
+    for (const box of [ruleBox, overrunBox]) box.querySelectorAll('button').forEach(b => {
+      b.disabled = heuristic();
+      if (heuristic()) b.setAttribute('aria-pressed', b.dataset.id === 'shared' || b.dataset.id === 'nominal');
+    });
     picker.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.team === state.team));
   }
 
@@ -467,11 +482,13 @@ footer { font-size: 0.78rem; color: var(--muted); }
       `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join('');
   }
 
+  // Spark chart geometry: attendance (y) vs. budget (x).
+  const SW = 420, SH = 150, L = 46, R = 10, T = 10, SB = 26, y0 = 3.85e6, y1 = 4.32e6;
+  const X = b => L + b / 1500 * (SW - L - R), Y = a => T + (y1 - a) / (y1 - y0) * (SH - T - SB);
+
   function renderSpark() {
     const s = document.getElementById('spark');
     s.replaceChildren();
-    const SW = 420, SH = 150, L = 46, R = 10, T = 10, B = 26, y0 = 3.85e6, y1 = 4.32e6;
-    const X = b => L + b / 1500 * (SW - L - R), Y = a => T + (y1 - a) / (y1 - y0) * (SH - T - B);
     const mono = { 'font-size': 10, fill: 'var(--muted)', 'font-family': 'IBM Plex Mono, monospace' };
     for (const v of [3.9e6, 4.0e6, 4.1e6, 4.2e6, 4.3e6]) {
       el('line', { x1: L, x2: SW - R, y1: Y(v), y2: Y(v), stroke: 'var(--line)', 'stroke-width': 1 }, s);
@@ -481,6 +498,13 @@ footer { font-size: 0.78rem; color: var(--muted); }
     el('line', { x1: L, x2: SW - R, y1: Y(D.cap), y2: Y(D.cap), stroke: 'var(--muted)', 'stroke-dasharray': '4 3', 'stroke-width': 1 }, s);
     el('text', { x: SW - R, y: Y(D.cap) - 4, 'text-anchor': 'end', 'font-size': 10, fill: 'var(--muted)' }, s).textContent = 'outing cap';
     const line = budgets => budgets.map((b, i) => `${i ? 'L' : 'M'}${X(b.B)} ${Y(b.att)}`).join(' ');
+    if (heuristic()) {
+      el('path', { d: line(D.sweeps['shared|nominal']), fill: 'none', stroke: 'var(--muted)', 'stroke-width': 1.5, 'stroke-dasharray': '6 3', opacity: 0.7 }, s);
+      el('path', { d: line(D.sweeps[state.planner]), fill: 'none', stroke: 'var(--new)', 'stroke-width': 2, 'stroke-linejoin': 'round' }, s);
+      document.getElementById('sparkNote').textContent =
+        `Click the chart to jump to a budget. ${PLANNER_NOTE[state.planner]} Dashed grey: optimal plan. Both simpler planners use sharing allowed and overruns ignored.`;
+      return finishSpark();
+    }
     // Comparison lines: dashed = other site rule, dotted = other overrun setting.
     const otherRule = D.rules.find(r => r.id !== state.rule).id;
     const otherOverrun = D.overruns.find(o => o.id !== state.overrun).id;
@@ -490,8 +514,14 @@ footer { font-size: 0.78rem; color: var(--muted); }
     document.getElementById('sparkNote').textContent =
       `Click the chart to jump to a budget. Dashed grey: site rule "${label(D.rules, otherRule)}". ` +
       `Dotted grey: overruns ${label(D.overruns, otherOverrun).toLowerCase()}. ${RULE_NOTE[state.rule]} ${OVERRUN_NOTE[state.overrun]}`;
-    el('line', { x1: X(state.B), x2: X(state.B), y1: T, y2: SH - B, stroke: 'var(--ink)', 'stroke-width': 1, opacity: 0.35 }, s);
-    el('circle', { cx: X(state.B), cy: Y(byB()[state.B].att), r: 5, fill: 'var(--reno)', stroke: 'var(--surface)', 'stroke-width': 2 }, s);
+    finishSpark();
+  }
+
+  // Budget marker and click-to-jump, shared by both spark modes.
+  function finishSpark() {
+    const s = document.getElementById('spark');
+    el('line', { x1: X(state.B), x2: X(state.B), y1: T, y2: SH - SB, stroke: 'var(--ink)', 'stroke-width': 1, opacity: 0.35 }, s);
+    el('circle', { cx: X(state.B), cy: Y(byB()[state.B].att), r: 5, fill: heuristic() ? 'var(--new)' : 'var(--reno)', stroke: 'var(--surface)', 'stroke-width': 2 }, s);
     s.onclick = e => {
       const box = s.getBoundingClientRect();
       const B = Math.round((((e.clientX - box.left) / box.width * SW - L) / (SW - L - R) * 1500) / 50) * 50;

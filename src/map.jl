@@ -79,7 +79,12 @@ function map_payload(data::VenueData, summary, choices, logos)
         "sweeps" => Dict("shared|nominal" => sweep("fine_sweep"),
                          "one_team|nominal" => sweep("fine_sweep_one_team"),
                          "shared|robust" => sweep("fine_sweep_robust"),
-                         "one_team|robust" => sweep("fine_sweep_one_team_robust")),
+                         "one_team|robust" => sweep("fine_sweep_one_team_robust"),
+                         "greedy" => sweep("greedy_fine_sweep"),
+                         "ranked" => sweep("ranked_fine_sweep")),
+        "planners" => [Dict("id" => "optimal", "label" => "Optimal (MIP)"),
+                       Dict("id" => "greedy", "label" => "Greedy"),
+                       Dict("id" => "ranked", "label" => "Ranked list")],
         "cap" => sum(data.E))
 end
 

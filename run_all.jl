@@ -2,6 +2,7 @@
 
 include(joinpath(@__DIR__, "src", "data.jl"))
 include(joinpath(@__DIR__, "src", "model.jl"))
+include(joinpath(@__DIR__, "src", "baselines.jl"))
 include(joinpath(@__DIR__, "src", "runs.jl"))
 include(joinpath(@__DIR__, "src", "map.jl"))
 include(joinpath(@__DIR__, "src", "site.jl"))
