@@ -417,7 +417,25 @@ At \$700M the optimum puts the Wolves, Lynx and Wild in one new arena at Upper H
 A planning process that ranks projects by benefit per dollar, which is close to how such decisions are usually prioritized, loses 14--35\% of the achievable benefit at every budget from \$750M, where the optimal plans build a new ballpark, and no amount of extra money fixes it. The MIP avoids both failure modes because it chooses the whole portfolio at once. It also proves its plan is optimal, so the size of any heuristic's shortfall can be measured at all, and it absorbs new requirements (cost-overrun protection, one team per new site, keeping the Wild in St.~Paul) as one-line constraints, whereas a ranking process would need case-by-case adjustments.
 
 %=====================================================================
-\section{Discussion and limitations}
+\section{Recommendations and impact}
+%=====================================================================
+
+The recommendations below follow from the model as calibrated; Section~\ref{sec:limits} lists the assumptions they rest on.
+
+\begin{enumerate}
+  \item \textbf{Decide venue funding as one portfolio, not team by team.} At \$500M, joint planning delivers 42,107 more fan-visits per season than the team-by-team plan while spending \$36.7M less public money (\$460.2M versus \$496.9M). A benefit-per-dollar ranking does worse still at larger budgets, giving up 14--35\% of the achievable improvement from \$750M. Whatever body allocates state and local venue money (in practice the Legislature together with the county and city partners) should compare proposals side by side, not approve them one at a time as they arrive.
+  \item \textbf{At about \$500M, fund the three renovations.} The Twins' major renovation of Target Field, a minor renovation of Target Center (Wolves and Lynx) and a minor renovation of Grand Casino Arena (Wild and Frost) raise metro attendance by 316,395 fan-visits per season over the \$0 plan, at a public cost of \$460.2M. This plan is the most robust result in the report: it does not change with the travel-cost midpoint, a looser outing cap, the one-team-per-new-site rule, or cost overruns on any two of its three projects (worst case \$498.8M).
+  \item \textbf{For the Twins, a major renovation beats the 20-year capital fund once the budget allows it.} The \$200M fund is chosen only when the budget is about \$200M; an extra \$26.5M buys the \$226.5M major renovation, which adds 123,811 more fan-visits per season (\$200M versus \$250M budget). If the county's fund is close to settled, the marginal dollars are unusually productive here.
+  \item \textbf{Fund the Grand Casino Arena 2026 framework only within a larger program.} The 2026 plan's \$287.5M public share is chosen at total budgets of \$600--650M, and again at \$1.15--1.25B alongside a new ballpark; at \$500M the model prefers the \$159.7M minor renovation and spends the difference on Target Field and Target Center.
+  \item \textbf{Treat a new ballpark as a high-budget, high-risk option.} A new Twins ballpark is what pushes attendance to the regional outing cap (\$750M), but a 20\% overrun on that one project would raise its cost to \$843M. If the budget is a hard ceiling, the portfolio of four renovations (Twins major, Target Center minor, Grand Casino Arena 2026 plan, Gophers) reaches 4,234,886 fan-visits with a worst case under \$730M even if every project overruns. Funders should decide up front whether overruns are covered before choosing between these.
+  \item \textbf{Be skeptical of shared new arenas.} In this model a new arena shared by the Wolves, Lynx and Wild pays off only through shorter trips, never through more fans: at \$700M it lowers attendance by 98,000 relative to the \$650M plan, and both the one-team rule and overrun protection remove it. Shared buildings are valuable when they already exist (the shared renovations above); building new ones for several tenants is a weaker case.
+\end{enumerate}
+
+\paragraph{Impact.}
+For fans, the recommended \$500M portfolio means about 8\% more metro attendance across the nine teams (3.88M to 4.19M fan-visits per season) with every team except Aurora staying in its current building (Aurora moves from TCO Stadium to Allianz Field, as it does at every budget), so no major-league team leaves its neighborhood. For taxpayers, joint planning is a free improvement: it buys more attendance for less money than the process it replaces, and the robust version shows how much protection against overruns costs before the money is committed (nothing at \$500M; 1.5\% of attendance at \$750M). For decision makers, the model turns a set of separate negotiations into one comparison that can be re-run in about five minutes when a proposal, cost estimate or political constraint changes, and the interactive map makes each budget's plan visible to non-specialists.
+
+%=====================================================================
+\section{Discussion and limitations}\label{sec:limits}
 %=====================================================================
 
 \begin{itemize}
@@ -430,6 +448,16 @@ A planning process that ranks projects by benefit per dollar, which is close to 
   \item \textbf{Aurora's status quo.} The joint model moves Aurora from TCO Stadium to Allianz Field at every budget because it is free and closer to fans; MNUFC has said it is open to an NWSL tenant.
   \item \textbf{Data vintages differ} across teams (Aurora's attendance is from 2022), and two attendance figures were taken from Wikipedia mirror pages.
 \end{itemize}
+
+%=====================================================================
+\section{Next steps}
+%=====================================================================
+
+\paragraph{Robust attendance.}
+The venue-quality effect is what lets public money raise attendance at all, and Section~\ref{sec:limits} notes that part of it rests on assumptions; yet the model treats it as known. The published opening-period boosts are ranges (32--37\% for ballparks, 15--20\% for arenas), and the renovation shares $\rho$ are assumptions. We will make the attendance side robust, as RQ4 did for costs: let each option's quality $Q_j$ (and hence the draw share $m_{kj}$ and potential demand $d_{ik}$) vary within an uncertainty set, for example a budget set in which at most $\Gamma_Q$ teams' boosts fall to the bottom of their range, and choose the plan with the best worst-case objective. Since these parameters enter the draw limit (C10) and the demand balance (C2), the robust problem is a min--max problem over the plan; we will reformulate it with LP duality where the set allows, or solve it with cutting planes (add the worst-case scenario for the current plan, re-solve, repeat). The key question is whether the \$500M renovation portfolio stays optimal when the boosts are uncertain, and how much attendance a robust plan gives up.
+
+\paragraph{Weighing attendance against travel: a Pareto frontier.}
+The objective combines two goals with one fixed exchange rate: an unmet fan costs $q = 1.5$, while a trip costs between 0 and 1. Several results depend on that rate, most visibly the \$700M three-team arena, which the model prefers because it cuts travel even though it loses 98,000 fans. We will separate the two goals, total attendance and total travel cost, and trace the Pareto frontier between them at fixed budgets (\$500M, \$750M, \$1B). Because the problem is a MIP, a weighted-sum sweep over $q$ can miss non-supported efficient plans, so we will use the $\varepsilon$-constraint method: maximize attendance subject to total travel cost at most $\varepsilon$, for a grid of $\varepsilon$. The frontier will show which plans are efficient, how much travel each additional fan costs, and which recommendations hold for any reasonable weighting.
 
 %=====================================================================
 \section{Reproducibility}
