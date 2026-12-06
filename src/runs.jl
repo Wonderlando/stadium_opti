@@ -178,45 +178,34 @@ function robust_sweep!(log, data; budgets=ROBUST_BUDGETS, gammas=ROBUST_GAMMAS)
     return rows
 end
 
-# ---- Run 5: heuristic baselines ---------------------------------------------------
+# ---- Run 5: ranked-list baseline --------------------------------------------------
 
-const BASELINE_COLUMNS = [:B, :optimal_objective, :optimal_attendance, :optimal_spend, :optimal_funded,
-    (Symbol(n, c) for n in (:greedy, :ranked)
-     for c in (:_objective, :_gap_pct, :_lost_share_pct, :_extra_budget, :_attendance, :_spend, :_funded))...]
-
-# Greedy and ranked-list plans at every fine-sweep budget (sharing allowed, overruns ignored), logged
-# as groups greedy_fine_sweep / ranked_fine_sweep and compared with the optimal fine sweep. Gaps are
-# reported three ways: % of the objective, % of the improvement money can buy (vs. the B = 0
-# optimum), and the extra budget the heuristic needs to match the optimum. Neither can beat the MIP.
-function baseline_sweep!(log, data)
+# Ranked-list plan at every fine-sweep budget (sharing allowed, overruns ignored), logged as group
+# ranked_fine_sweep and compared with the optimal fine sweep. The gap is reported three ways: % of
+# the objective, % of the improvement money can buy (vs. the B = 0 optimum), and the extra budget
+# the ranked list needs to match the optimum. It can never beat the MIP.
+function ranked_list_sweep!(log, data)
     scorer = PlanScorer(data)
     ranking = rank_changes(data, scorer)
-    planners = (greedy = B -> greedy_plan(data, scorer; B).choice,
-                ranked = B -> ranked_plan(data, ranking; B))
+    plan_at = B -> ranked_plan(data, ranking; B)
     optimal = log.summary[log.summary.group .== "fine_sweep", :]
     floor_obj = only(optimal.objective[optimal.B .== 0])
     funded(run) = join(sort(unique(r.option for r in eachrow(log.choices[log.choices.run .== run, :]) if r.alpha > 0)), " ")
     rows = DataFrame()
     for B in FINE_BUDGETS
         opt = only(eachrow(optimal[optimal.B .== B, :]))
+        run = "ranked B=$(Int(B))"
+        res, _ = run_case!(log, data, run, "ranked_fine_sweep"; B, fixed=Dict(enumerate(plan_at(B))))
+        res.objective >= opt.objective * (1 - 1e-6) || error("Ranked list beats the MIP at B=$B")
+        gap = max(res.objective - opt.objective, 0.0)   # clip float noise
         gain = floor_obj - opt.objective
-        row = Dict{Symbol,Any}(:B => B, :optimal_objective => opt.objective, :optimal_attendance => opt.attendance,
-                               :optimal_spend => opt.spend, :optimal_funded => funded(opt.run))
-        for (name, plan_at) in pairs(planners)
-            run = "$name B=$(Int(B))"
-            res, _ = run_case!(log, data, run, "$(name)_fine_sweep"; B, fixed=Dict(enumerate(plan_at(B))))
-            res.objective >= opt.objective * (1 - 1e-6) || error("$name beats the MIP at B=$B")
-            gap = max(res.objective - opt.objective, 0.0)   # clip float noise
-            row[Symbol(name, :_objective)] = res.objective
-            row[Symbol(name, :_gap_pct)] = round(100 * gap / opt.objective; digits=4)
-            row[Symbol(name, :_lost_share_pct)] = gain > 1e-6 * floor_obj ? round(100 * gap / gain; digits=2) : 0.0
-            row[Symbol(name, :_extra_budget)] = gap > 1e-6 * opt.objective ?
-                extra_budget_to_match(scorer, plan_at, opt.objective; B) : 0.0
-            row[Symbol(name, :_attendance)] = res.attendance
-            row[Symbol(name, :_spend)] = res.spend
-            row[Symbol(name, :_funded)] = funded(run)
-        end
-        push!(rows, (; (k => row[k] for k in BASELINE_COLUMNS)...); promote=true)
+        push!(rows, (; B, optimal_objective=opt.objective, optimal_attendance=opt.attendance,
+            optimal_spend=opt.spend, optimal_funded=funded(opt.run),
+            ranked_objective=res.objective, objective_lost=gap,
+            gap_pct=round(100 * gap / opt.objective; digits=4),
+            lost_share_pct=gain > 1e-6 * floor_obj ? round(100 * gap / gain; digits=2) : 0.0,
+            extra_budget=gap > 1e-6 * opt.objective ? extra_budget_to_match(scorer, plan_at, opt.objective; B) : 0.0,
+            ranked_attendance=res.attendance, ranked_spend=res.spend, ranked_funded=funded(run)); promote=true)
     end
     return rows
 end
@@ -255,18 +244,18 @@ function plot_attendance(summary, data, path)
     savefig(p, path)
 end
 
-# Share of the achievable improvement each heuristic loses, by budget.
-function plot_baselines(table, path)
-    p = plot(table.B, table.ranked_lost_share_pct; label="Ranked list (score once, fund by gain per \$M)",
-        color="#f47230", lw=2, marker=:circle, ms=4, msw=0,
-        xlabel="Public budget B (\$M)", ylabel="Improvement lost vs. optimal (%)",
-        title="Improvement lost by simpler planners", legend=:topleft,
-        grid=:y, gridalpha=0.25, framestyle=:axes, size=(800, 440), dpi=150, left_margin=4Plots.mm,
-        bottom_margin=4Plots.mm,
-        ylims=(0, 1.3 * max(maximum(table.ranked_lost_share_pct), maximum(table.greedy_lost_share_pct), 1.0)))
-    plot!(p, table.B, table.greedy_lost_share_pct; label="Greedy (re-score, biggest improvement first)",
-        color="#257de0", lw=2, marker=:diamond, ms=4, msw=0)
-    savefig(p, path)
+# Ranked list vs. optimal, by budget: share of the achievable improvement lost, and objective lost.
+function plot_ranked_list(table, dir)
+    style = (color="#f47230", lw=2, marker=:circle, ms=4, msw=0, legend=false, xlabel="Public budget B (\$M)",
+             grid=:y, gridalpha=0.25, framestyle=:axes, size=(800, 440), dpi=150,
+             left_margin=4Plots.mm, bottom_margin=4Plots.mm)
+    p = plot(table.B, table.lost_share_pct; style..., ylabel="Improvement lost vs. optimal (%)",
+        title="Ranked list: share of the achievable improvement lost", ylims=(0, 1.15 * max(maximum(table.lost_share_pct), 1.0)))
+    savefig(p, joinpath(dir, "ranked_list_improvement_lost.png"))
+    lost = table.objective_lost ./ 1e3
+    p = plot(table.B, lost; style..., ylabel="Objective lost vs. optimal (thousands)",
+        title="Objective lost vs. optimal (ranked list)", ylims=(0, 1.15 * max(maximum(lost), 1.0)))
+    savefig(p, joinpath(dir, "objective_lost_vs_optimal.png"))
 end
 
 function run_all(data; outdir=joinpath(@__DIR__, "..", "results"))
@@ -277,7 +266,7 @@ function run_all(data; outdir=joinpath(@__DIR__, "..", "results"))
     println("Run 2: joint vs. team-by-team"); jvs, combined = joint_vs_separate!(log, data)
     println("Run 3: sensitivity"); sensitivity!(log, data)
     println("Run 4: robust budget"); robust = robust_sweep!(log, data)
-    println("Run 5: heuristic baselines"); baselines = baseline_sweep!(log, data)
+    println("Run 5: ranked-list baseline"); ranked = ranked_list_sweep!(log, data)
 
     _, base = run_case!(log, data, "base B=$(Int(BASE_B)) (for binding.csv)", "binding"; B=BASE_B)
 
@@ -286,9 +275,9 @@ function run_all(data; outdir=joinpath(@__DIR__, "..", "results"))
     CSV.write(joinpath(outdir, "binding.csv"), binding_table(base, data))
     CSV.write(joinpath(outdir, "joint_vs_separate.csv"), jvs)
     CSV.write(joinpath(outdir, "robust_summary.csv"), robust)
-    CSV.write(joinpath(outdir, "baselines_vs_optimal.csv"), baselines)
+    CSV.write(joinpath(outdir, "ranked_list_vs_optimal.csv"), ranked)
     plot_attendance(log.summary, data, joinpath(outdir, "attendance_vs_budget.png"))
-    plot_baselines(baselines, joinpath(outdir, "baselines_vs_optimal.png"))
+    plot_ranked_list(ranked, outdir)
     export_map(data, log.summary, log.choices; outdir)
     export_site(outdir)
 

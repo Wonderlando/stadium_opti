@@ -36,26 +36,23 @@ given a public budget, to maximize metro attendance net of travel burden.</p>
   Budget sweep, joint vs. team-by-team, sensitivity, and the robust budget.</a>
 <h2>Attendance vs. public budget</h2>
 <img src="attendance_vs_budget.png" alt="Season attendance versus public budget, with and without the draw term">
-<h2>Does optimization beat simpler planners?</h2>
-<p>Two heuristics start from today's venues. <b>Greedy</b> re-scores every possible change after each step and
-takes the biggest improvement. <b>Ranked list</b> scores each change once, then funds them in order of gain per
-$M while the budget lasts, like a typical project-ranking process. Gaps are measured against the improvement
-public money can buy (not the whole objective, most of which no plan can change) and as the extra budget a
-heuristic needs to do as well as the optimal plan. Every budget is in
-<a href="baselines_vs_optimal.csv">baselines_vs_optimal.csv</a>; the map's "Planner" toggle shows the plans.</p>
-<img src="baselines_vs_optimal.png" alt="Share of the achievable improvement lost by each heuristic, by budget">
-<table><tr><th>Planner</th><th class="num">Optimal at</th><th class="num">Worst improvement lost</th>
-<th>Extra budget needed to match</th></tr>
-<tr><td>Greedy</td><td class="num">25 of 31</td><td class="num">10.8%</td><td>up to $70M</td></tr>
-<tr><td>Ranked list</td><td class="num">12 of 31</td><td class="num">34.9%</td><td>up to $110M; not even with $500M more at 16 budgets</td></tr>
-</table>
+<h2>Does optimization beat a ranked list?</h2>
+<p>The ranked list mimics a typical project-ranking process. Starting from today's venues, it scores every
+possible change once (one team to one option, co-tenants following), ranks the changes by gain per $M, and
+funds down the list while the budget lasts, never re-scoring. It finds the optimal plan at 12 of
+31 budgets. At its worst ($800M) it loses 34.9% of the
+improvement public money can buy, and at 16 budgets it can't match the optimal plan even with
+$500M more. Every budget is in <a href="ranked_list_vs_optimal.csv">ranked_list_vs_optimal.csv</a>; the map's
+"Planner" toggle shows the plans.</p>
+<img src="objective_lost_vs_optimal.png" alt="Objective lost by the ranked list versus the optimal plan, by budget">
+<img src="ranked_list_improvement_lost.png" alt="Share of the achievable improvement lost by the ranked list, by budget">
 
 <h2>Data downloads</h2>
 <ul>
 <li><a href="scenario_summary.csv" download>scenario_summary.csv</a> — One row per model run</li>
 <li><a href="choices.csv" download>choices.csv</a> — Chosen option per run and team</li>
 <li><a href="robust_summary.csv" download>robust_summary.csv</a> — Robust budget Γ sweep</li>
-<li><a href="baselines_vs_optimal.csv" download>baselines_vs_optimal.csv</a> — Greedy and ranked-list planners vs. optimal at every budget</li>
+<li><a href="ranked_list_vs_optimal.csv" download>ranked_list_vs_optimal.csv</a> — Ranked-list planner vs. optimal at every budget</li>
 <li><a href="joint_vs_separate.csv" download>joint_vs_separate.csv</a> — Joint vs. team-by-team plans at $500M</li>
 <li><a href="binding.csv" download>binding.csv</a> — Budget, hosting and outing-cap slack at $500M</li>
 <li><a href="report.tex" download>report.tex</a> — Project report (LaTeX)</li>

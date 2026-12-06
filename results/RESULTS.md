@@ -1,6 +1,6 @@
 # Results: Twin Cities venue MIP
 
-Reproduce with `julia --project run_all.jl` (about 5 min, 257 solves, HiGHS, MIP gap ≤ 1e-6 on every run). It also writes the interactive map in `map/` and the results site (`index.html`). All numbers below come from the CSVs in this folder. Attendance is season attendance from the 7-county metro.
+Reproduce with `julia --project run_all.jl` (about 5 min, 226 solves, HiGHS, MIP gap ≤ 1e-6 on every run). It also writes the interactive map in `map/` and the results site (`index.html`). All numbers below come from the CSVs in this folder. Attendance is season attendance from the 7-county metro.
 
 ## 1. What changes across budgets
 
@@ -86,26 +86,23 @@ Budget constraint (3) is made robust to public cost overruns with the Bertsimas�
 - **On the map,** the "Cost overruns" toggle switches to a fine sweep at Γ = 1 ($0–1,500M, both site rules). Protection also removes the $700M attendance dip: the shared Upper Harbor arena no longer fits, so the plan is the four-renovation one (4,234,886 fans). Across the sweep, protection acts like a budget cut: at most budgets the protected optimum has the same objective as the unprotected optimum $50M lower (below $650M) or $100–150M lower (from $850M, where plans include a new ballpark whose 20% overrun is $140–154M). Attendance reaches the cap at $850M instead of $750M.
 - **What drives this:** one big new build carries a large single-project risk. A portfolio of renovations has smaller, lower-variance overruns. Robustness therefore favors renovations, and the plan barely depends on Γ once Γ ≥ 1.
 
-## 7. Does optimization beat simpler planners?
+## 7. Does optimization beat a ranked list?
 
-`src/baselines.jl` builds two heuristic plans at every fine-sweep budget (sharing allowed, overruns ignored). Both start from the status quo and apply *changes*: a change moves one team to one eligible option, and teams already at that option's location move with it, so co-tenants upgrade together. Every candidate plan must fit the budget, hosting limits and one facility per location. Each plan is scored exactly: venue choices are fixed and fan flows re-optimized with an LP. So any gap comes from the search, not from a cruder objective.
+`src/ranked_list.jl` builds a plan the way a project-ranking process would, at every fine-sweep budget (sharing allowed, overruns ignored). Starting from the status quo, it scores every single *change* once: move one team to one eligible option, with teams already at that option's location moving too, so co-tenants upgrade together. It ranks the changes by objective gain per $M (free changes first) and funds down the list while money lasts. Each change must still fit the budget, hosting limits and one facility per location, and each team changes at most once. Nothing is re-scored. Plans are scored exactly, with venue choices fixed and fan flows re-optimized by an LP, so the gap comes from the ranking, not from a cruder objective.
 
-- **Greedy:** after each step, re-score every possible change and take the biggest improvement; stop when nothing helps. This is a strong heuristic, since it re-solves the fan-flow LP thousands of times.
-- **Ranked list:** score each change once against the status quo, rank by gain per $M, then fund down the list while money lasts (each team changes at most once). This is how project-ranking processes typically work.
+**How to read the gap.** About 3.5M of the 4.06M objective at B = 0 is a floor no plan can remove: fans who won't come at any venue, plus unavoidable travel. A gap as a % of the whole objective therefore always looks tiny. We report it three ways: **objective lost** (ranked-list objective minus optimal), the **share of the achievable improvement lost** (objective lost divided by how much the optimum improves on the B = 0 optimum), and the **extra budget** the ranked list needs before its plan is as good as the optimum, searched in $10M steps up to +$500M. Full table: `ranked_list_vs_optimal.csv`; charts: `objective_lost_vs_optimal.png` and `ranked_list_improvement_lost.png`; on the map, the "Planner" toggle.
 
-**How to read the gaps.** About 3.5M of the 4.06M objective at B = 0 is a floor no plan can remove: fans who won't come at any venue, plus unavoidable travel. A gap as a % of the whole objective therefore always looks tiny. We report it two other ways: the **share of the achievable improvement lost** (the gap divided by how much the optimum improves on the B = 0 optimum), and the **extra budget** a heuristic needs before its plan is as good as the optimum, searched in $10M steps up to +$500M. Full table: `baselines_vs_optimal.csv`; chart: `baselines_vs_optimal.png`; on the map, the "Planner" toggle.
-
-| Planner | Optimal at | Worst improvement lost | Typical loss, B ≥ $750M | Extra budget to match |
+| Budgets | Optimal at | Objective lost | Improvement lost | Extra budget to match |
 |---|---:|---:|---:|---|
-| Greedy | 25 of 31 budgets | 10.8% (B = 700) | 0–6% | $10–70M where it misses |
-| Ranked list | 12 of 31 | 34.9% (B = 800) | 14–35% | $10–110M below $750M; **never** (even +$500M) at all 16 budgets from $750M |
+| $0–700M (15) | 12 of 15 | 4,468–15,994 where it misses (B = 300, 450, 700) | 2.0–5.6% | $10M, $20M, $110M |
+| $750–1,500M (16) | 0 of 16 | 63,983–168,359 | 14.4–34.9% | **never**, even with $500M more |
 
 For comparison, the team-by-team plan at $500M (Section 3) loses 12.8% of the achievable improvement, although its gap is only 0.80% of the objective.
 
-- **The ranked list locks in early wins.** The Twins' major renovation has the best gain per dollar (826 per $M), so it is funded first and the Twins can't change again. Every optimal plan from $750M up builds a new Twins ballpark instead; the ranked list never can, so extra money cannot close the gap. It spends the remainder on the Grand Casino Arena full vision ($750–900M) or a new arena (Bloomington at $950M, Upper Harbor from $1,000M).
-- **Greedy misses in two ways.** (a) It commits early to the single biggest improvement, usually a large Grand Casino Arena project (J10 or J11), after which the cheaper combination the optimum uses no longer fits (B = 550, 1100–1250). (b) It can't reach multi-team relocations. Moving the Wolves, Lynx and Wild into one new arena takes several moves, and the first of them makes the objective worse on its own (B = 700, 1350).
-- **At B = 700 greedy draws 91,609 more fans than the optimum.** The optimum gives them up because its shared arena saves more in travel than the unmet-fan penalty charges, so this gap depends on how q weighs lost fans against travel.
-- **The case for the MIP.** A realistic ranking process loses 14–35% of the achievable benefit at every budget from $750M, and no amount of extra money fixes it. A purpose-built greedy gets much closer, but only the MIP can show that (it proves the optimum), and the MIP absorbs new rules (overrun protection, one team per site, the Wild staying in St. Paul) as one-line constraints, where a heuristic would need new move rules for each.
+- **The ranked list locks in early wins.** The Twins' major renovation has the best gain per dollar (826 per $M), so it is funded first and the Twins can't change again. Every optimal plan from $750M up builds a new Twins ballpark instead. The ranked list never can, so extra money doesn't close the gap. It spends the remainder on the Grand Casino Arena full vision ($750–900M) or a new arena (Bloomington at $950M, Upper Harbor from $1,000M).
+- **The same lock-in happens at low budgets.** Aurora's free move to Allianz Field ranks first, which uses up Aurora's one change. At $300M and $450M the optimum instead gives Aurora a new Upper Harbor stadium.
+- **It can't assemble coordinated moves.** At $700M the optimum puts the Wolves, Lynx and Wild in one new Upper Harbor arena. Scored one team at a time against the status quo, none of those moves is worth its share of the cost, so the ranked list never builds it.
+- **The case for the MIP.** A ranking process loses 14–35% of the achievable benefit at every budget from $750M, which is the range now under discussion, and no amount of extra money fixes it. The MIP also proves its plan is optimal, and it absorbs new rules (overrun protection, one team per site, the Wild staying in St. Paul) as one-line constraints, where a ranking process would need case-by-case adjustments.
 
 ## Caveats
 

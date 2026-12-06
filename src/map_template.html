@@ -137,7 +137,7 @@ footer { font-size: 0.78rem; color: var(--muted); }
   <header>
     <div class="eyebrow">Venue MIP · corrected model with draw · fine budget sweep</div>
     <h1>Where each team plays as public money grows</h1>
-    <p>Drag the budget to see the optimal plan at each level from $0 to $1.5B, switch the site rule to forbid shared new venues, and protect the budget against cost overruns (any one funded project running 10% over for a renovation, 20% for a new build), or compare with two simpler planners. Pick a team to follow it. Venue colour shows what is funded, arrows show teams moving from their current venue, and shaded bubbles are the 53 demand areas sized by population.</p>
+    <p>Drag the budget to see the optimal plan at each level from $0 to $1.5B, switch the site rule to forbid shared new venues, and protect the budget against cost overruns (any one funded project running 10% over for a renovation, 20% for a new build), or compare with a ranked-list planner. Pick a team to follow it. Venue colour shows what is funded, arrows show teams moving from their current venue, and shaded bubbles are the 53 demand areas sized by population.</p>
   </header>
 
   <section class="controls" aria-label="Budget and teams">
@@ -210,11 +210,10 @@ footer { font-size: 0.78rem; color: var(--muted); }
 
   const SCEN = [[0, 'No public money'], [200, 'Wild state ask'], [500, 'Base case'], [750, 'Two major projects'], [1000, 'Generous'], [1500, 'Sweep max']];
   const state = { B: 500, view: 'metro', team: null, areas: true, rule: 'shared', overrun: 'nominal', planner: 'optimal' };
-  // Heuristic planners (greedy, ranked list) exist only for "sharing allowed, overruns ignored".
+  // The ranked-list planner exists only for "sharing allowed, overruns ignored".
   const heuristic = () => state.planner !== 'optimal';
   const key = (rule = state.rule, overrun = state.overrun) => heuristic() ? state.planner : `${rule}|${overrun}`;
   const PLANNER_NOTE = {
-    greedy: 'Orange: greedy planner (from the status quo, take the affordable change that improves the objective most, re-score, repeat).',
     ranked: 'Orange: ranked-list planner (score every change once against the status quo, fund in order of gain per $M while it fits).',
   };
   const byB = () => byBudget[key()];
@@ -502,7 +501,7 @@ footer { font-size: 0.78rem; color: var(--muted); }
       el('path', { d: line(D.sweeps['shared|nominal']), fill: 'none', stroke: 'var(--muted)', 'stroke-width': 1.5, 'stroke-dasharray': '6 3', opacity: 0.7 }, s);
       el('path', { d: line(D.sweeps[state.planner]), fill: 'none', stroke: 'var(--new)', 'stroke-width': 2, 'stroke-linejoin': 'round' }, s);
       document.getElementById('sparkNote').textContent =
-        `Click the chart to jump to a budget. ${PLANNER_NOTE[state.planner]} Dashed grey: optimal plan. Both simpler planners use sharing allowed and overruns ignored.`;
+        `Click the chart to jump to a budget. ${PLANNER_NOTE[state.planner]} Dashed grey: optimal plan. The ranked list uses sharing allowed and overruns ignored.`;
       return finishSpark();
     }
     // Comparison lines: dashed = other site rule, dotted = other overrun setting.

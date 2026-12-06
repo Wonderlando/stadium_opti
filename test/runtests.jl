@@ -4,7 +4,7 @@ using Test
 
 include(joinpath(@__DIR__, "..", "src", "data.jl"))
 include(joinpath(@__DIR__, "..", "src", "model.jl"))
-include(joinpath(@__DIR__, "..", "src", "baselines.jl"))
+include(joinpath(@__DIR__, "..", "src", "ranked_list.jl"))
 include(joinpath(@__DIR__, "..", "src", "site.jl"))
 
 data = load_data(joinpath(@__DIR__, "..", "venue_model_data.xlsx"))  # runs validate()
@@ -76,7 +76,7 @@ include(joinpath(@__DIR__, "..", "src", "map.jl"))
     @test_throws ErrorException build_model(data; B=500.0, corrected=false, cost_gamma=1)
 end
 
-@testset "heuristic baselines (greedy, ranked list)" begin
+@testset "ranked-list baseline" begin
     scorer = PlanScorer(data)
     j(name) = findfirst(==(name), data.options)
     k(name) = findfirst(==(name), data.teams)
@@ -87,29 +87,23 @@ end
     moved = apply_change(data, data.status_quo, k("WOL"), j("J06"))
     @test moved[k("LYN")] == j("J06")
     @test !plan_feasible(data, setindex!(copy(data.status_quo), j("J06"), k("WOL")))  # two facilities at Target Center
-    for B in (0.0, 300.0, 1000.0)
-        g = greedy_plan(data, scorer; B)
-        @test plan_cost(data, g.choice) <= B + 1e-6 && plan_feasible(data, g.choice)
-        @test score!(scorer, g.choice) >= solve(; B).objective * (1 - 1e-6)   # never beats the MIP
-    end
 
     ranking = rank_changes(data, scorer)
     @test issorted(last.(ranking); rev=true)
     for B in (0.0, 300.0, 1000.0)
         r = ranked_plan(data, ranking; B)
         @test plan_cost(data, r) <= B + 1e-6 && plan_feasible(data, r)
-        @test score!(scorer, r) >= solve(; B).objective * (1 - 1e-6)
-        @test count(r .!= data.status_quo) <= length(r)   # each team changes at most once by construction
+        @test score!(scorer, r) >= solve(; B).objective * (1 - 1e-6)   # never beats the MIP
     end
 
-    # extra budget: zero when the plan already matches; found in steps when it needs more money
+    # extra budget: zero when the plan already matches; otherwise the smallest $10M step that matches
+    ranked_at = B -> ranked_plan(data, ranking; B)
     target = solve(B=500.0).objective
-    greedy_at = B -> greedy_plan(data, scorer; B).choice
-    @test extra_budget_to_match(scorer, greedy_at, target; B=500.0) == 0.0
-    extra = extra_budget_to_match(scorer, greedy_at, target; B=300.0)   # smallest $10M step that matches
-    @test score!(scorer, greedy_at(300.0 + extra)) <= target * (1 + 1e-9)
-    @test score!(scorer, greedy_at(300.0 + extra - 10)) > target * (1 + 1e-9)
-    @test ismissing(extra_budget_to_match(scorer, greedy_at, 0.0; B=0.0, limit=20.0))
+    @test extra_budget_to_match(scorer, ranked_at, target; B=500.0) == 0.0
+    extra = extra_budget_to_match(scorer, ranked_at, target; B=300.0)
+    @test score!(scorer, ranked_at(300.0 + extra)) <= target * (1 + 1e-9)
+    @test score!(scorer, ranked_at(300.0 + extra - 10)) > target * (1 + 1e-9)
+    @test ismissing(extra_budget_to_match(scorer, ranked_at, 0.0; B=0.0, limit=20.0))
 end
 
 @testset "map projection matches OSM tile convention" begin

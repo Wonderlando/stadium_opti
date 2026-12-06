@@ -7,7 +7,7 @@ const SITE_FILES = [  # (file in results/, what it is)
     ("scenario_summary.csv", "One row per model run"),
     ("choices.csv", "Chosen option per run and team"),
     ("robust_summary.csv", "Robust budget Γ sweep"),
-    ("baselines_vs_optimal.csv", "Greedy and ranked-list planners vs. optimal at every budget"),
+    ("ranked_list_vs_optimal.csv", "Ranked-list planner vs. optimal at every budget"),
     ("joint_vs_separate.csv", "Joint vs. team-by-team plans at \$500M"),
     ("binding.csv", "Budget, hosting and outing-cap slack at \$500M"),
     ("report.tex", "Project report (LaTeX)"),
@@ -49,34 +49,25 @@ $body
 </main></body></html>
 """
 
-# Optimal vs. the two heuristic planners: chart plus one summary row per planner; empty if no CSV.
-function baselines_section(outdir)
-    path = joinpath(outdir, "baselines_vs_optimal.csv")
+# Optimal vs. the ranked-list planner: charts plus a one-line summary; empty if no CSV.
+function ranked_list_section(outdir)
+    path = joinpath(outdir, "ranked_list_vs_optimal.csv")
     isfile(path) || return ""
     t = CSV.read(path, DataFrame)
-    function summary_row(name, label)
-        lost, extra = t[!, "$(name)_lost_share_pct"], t[!, "$(name)_extra_budget"]
-        matched = count(<=(1e-6), t[!, "$(name)_gap_pct"])
-        never = count(ismissing, extra)
-        worst_extra = maximum(skipmissing(extra); init=0.0)
-        extra_text = "up to \$$(round(Int, worst_extra))M" * (never > 0 ? "; not even with \$500M more at $never budgets" : "")
-        return "<tr><td>$label</td><td class=\"num\">$matched of $(nrow(t))</td>" *
-               "<td class=\"num\">$(round(maximum(lost), digits=1))%</td><td>$extra_text</td></tr>"
-    end
+    matched = count(<=(1e-6), t.gap_pct)
+    never = count(ismissing, t.extra_budget)
+    worst = t[argmax(t.lost_share_pct), :]
     return """
-    <h2>Does optimization beat simpler planners?</h2>
-    <p>Two heuristics start from today's venues. <b>Greedy</b> re-scores every possible change after each step and
-    takes the biggest improvement. <b>Ranked list</b> scores each change once, then funds them in order of gain per
-    \$M while the budget lasts, like a typical project-ranking process. Gaps are measured against the improvement
-    public money can buy (not the whole objective, most of which no plan can change) and as the extra budget a
-    heuristic needs to do as well as the optimal plan. Every budget is in
-    <a href="baselines_vs_optimal.csv">baselines_vs_optimal.csv</a>; the map's "Planner" toggle shows the plans.</p>
-    <img src="baselines_vs_optimal.png" alt="Share of the achievable improvement lost by each heuristic, by budget">
-    <table><tr><th>Planner</th><th class="num">Optimal at</th><th class="num">Worst improvement lost</th>
-    <th>Extra budget needed to match</th></tr>
-    $(summary_row("greedy", "Greedy"))
-    $(summary_row("ranked", "Ranked list"))
-    </table>
+    <h2>Does optimization beat a ranked list?</h2>
+    <p>The ranked list mimics a typical project-ranking process. Starting from today's venues, it scores every
+    possible change once (one team to one option, co-tenants following), ranks the changes by gain per \$M, and
+    funds down the list while the budget lasts, never re-scoring. It finds the optimal plan at $matched of
+    $(nrow(t)) budgets. At its worst (\$$(round(Int, worst.B))M) it loses $(round(worst.lost_share_pct, digits=1))% of the
+    improvement public money can buy, and at $never budgets it can't match the optimal plan even with
+    \$500M more. Every budget is in <a href="ranked_list_vs_optimal.csv">ranked_list_vs_optimal.csv</a>; the map's
+    "Planner" toggle shows the plans.</p>
+    <img src="objective_lost_vs_optimal.png" alt="Objective lost by the ranked list versus the optimal plan, by budget">
+    <img src="ranked_list_improvement_lost.png" alt="Share of the achievable improvement lost by the ranked list, by budget">
     """
 end
 
@@ -94,7 +85,7 @@ function hub_body(outdir)
       Budget sweep, joint vs. team-by-team, sensitivity, and the robust budget.</a>
     <h2>Attendance vs. public budget</h2>
     <img src="attendance_vs_budget.png" alt="Season attendance versus public budget, with and without the draw term">
-    $(baselines_section(outdir))
+    $(ranked_list_section(outdir))
     <h2>Data downloads</h2>
     <ul>
     $files
