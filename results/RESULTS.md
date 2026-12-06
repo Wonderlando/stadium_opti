@@ -1,6 +1,6 @@
 # Results: Twin Cities venue MIP
 
-Reproduce with `julia --project run_all.jl` (about 4 min, 123 solves, HiGHS, MIP gap ≤ 1e-6 on every run). It also writes the interactive map in `map/` (open `map/index.html`). All numbers below come from the CSVs in this folder. Attendance is season attendance from the 7-county metro.
+Reproduce with `julia --project run_all.jl` (about 4 min, 133 solves, HiGHS, MIP gap ≤ 1e-6 on every run). It also writes the interactive map in `map/` (open `map/index.html`). All numbers below come from the CSVs in this folder. Attendance is season attendance from the 7-county metro.
 
 ## 1. What changes across budgets
 
@@ -69,8 +69,25 @@ This variant (`one_team_per_new_site=true`) caps every candidate site at one tea
 - **At B ≥ 1350 the rule costs 28k–37k in objective at the same attendance (the cap).** With sharing, the Wolves, Lynx and Wild move into one new Bloomington arena. Under the rule, only the Wild get it (B ≥ 1400), and the Wolves and Lynx stay at Target Center.
 - **Reading the result:** under this model, a shared new arena pays off only through travel savings, and only at budgets most proposals won't reach. Forbidding it gives up a little travel efficiency at high budgets and changes nothing at or below $650M.
 
+## 6. Robust budget: cost overruns
+
+Budget constraint (3) is made robust to public cost overruns with the Bertsimas–Sim budget set (`cost_gamma=Γ`, Lecture 14). Any Γ funded projects can each cost up to σⱼ more than αⱼ. Here σⱼ is 20% of αⱼ for new construction ("New build", "New campus arena", "Rebuild in place") and 10% for renovations; status-quo options have no overrun. The robust constraint stays linear through LP duality: Σ αⱼ yⱼ + Γ p + Σ rⱼ ≤ B, with p + rⱼ ≥ σⱼ yⱼ and p, r ≥ 0. Γ = 0 is the nominal model. Γ = 9 means every funded project overruns (the box set), because no plan funds more than nine. The σⱼ values are an assumption, not sourced. Full table: `robust_summary.csv`.
+
+| B | Γ | Funded options | Nominal cost | Worst-case cost | Attendance | Objective vs Γ = 0 |
+|---|---|---|---:|---:|---:|---:|
+| 500 | 0 | J04 J06 J09 | 460.2 | 460.2 | 4,192,841 | — |
+| 500 | 1–2 | J04 J06 J09 | 460.2 | 482.9 / 498.8 | 4,192,841 | 0.00% |
+| 500 | 3, 9 | J04 J06 J14 J45 | 445.9 | 490.2 / 497.6 | 4,177,461 | +0.26% |
+| 750 | 0 | J27 | 702.2 | 702.2 | 4,299,569 | — |
+| 750 | 1–9 | J04 J06 J10 J14 | 663.0 | 691.8 – 729.3 | 4,234,886 | +3.63% |
+
+- **At $500M, protection is almost free.** The nominal plan (Twins major renovation, Target Center minor, Grand Casino Arena minor) survives any two overruns: $498.8M worst case. It would reach $506.2M if all three ran over. At Γ ≥ 3 the Wild/Frost's minor Grand Casino Arena renovation drops out. The Gophers' Williams Arena renovation and a new Aurora stadium at Upper Harbor come in. That costs 15,380 fans (−0.4%) and 0.26% in objective.
+- **At $750M, a single overrun breaks the nominal plan.** The Bloomington ballpark for the Twins ($702.2M) would cost $842.6M if it ran 20% over. With Γ ≥ 1 the model funds four renovations instead: Twins major, Target Center minor, Grand Casino Arena 2026 plan, and Gophers. That plan's worst case is at most $729.3M, even with every project over. It gives up 64,684 fans (−1.5%) and 3.6% in objective. It is the same plan the one-team-per-new-site rule picks at B = 700.
+- **What drives this:** one big new build carries a large single-project risk. A portfolio of renovations has smaller, lower-variance overruns. Robustness therefore favors renovations, and the plan barely depends on Γ once Γ ≥ 1.
+
 ## Caveats
 
 - **Wild leaving St. Paul.** The B = 700 and B = 1500 plans move the Wild out of St. Paul (to Upper Harbor or Bloomington). The current eligibility matrix allows that. The `e_kj` tab notes that the owner has said the Wild won't leave, which could be imposed by editing `e_kj`.
 - **Aurora's status quo.** For the team-by-team benchmark, Aurora's status quo is TCO Stadium (J16), its current venue. At any budget, the joint model moves Aurora to Allianz Field at no cost.
+- **Robust `budget_charged`.** For robust runs, `budget_charged` in `scenario_summary.csv` is the dual bound. It can exceed the true worst case because nothing pushes p and r down. Use `worst_case_spend`, which is computed exactly from the plan.
 - **Deviation from the handoff.** "Attendance non-decreasing in B" is not a property of this model (see the B = 700 case). The code asserts the objective is non-increasing in B and logs a warning when attendance falls.

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results: Twin Cities venue MIP</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>:root { --bg:#f3f5f7; --surface:#fff; --ink:#15202b; --muted:#5a6775; --line:#d8dee4; --accent:#257de0;
+  --font-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --font-body:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-data:"IBM Plex Mono",ui-monospace,Menlo,monospace; }
+@media (prefers-color-scheme: dark) { :root { --bg:#11161b; --surface:#182029; --ink:#e6ecf1; --muted:#9aa6b2;
+  --line:#2a343f; --accent:#338ced; color-scheme:dark; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 var(--font-body); }
+main { max-width:900px; margin:0 auto; padding:32px 20px 64px; }
+h1, h2 { font-family:var(--font-display); line-height:1.1; }
+h1 { font-size:2.3rem; margin:0 0 4px; }
+a { color:var(--accent); }
+.eyebrow { font-family:var(--font-display); text-transform:uppercase; letter-spacing:.12em; color:var(--muted); font-weight:600; }
+.card { display:block; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px 18px;
+  margin:12px 0; text-decoration:none; color:inherit; }
+.card:hover { border-color:var(--accent); }
+.card strong { font-family:var(--font-display); font-size:1.35rem; color:var(--accent); }
+img { max-width:100%; border:1px solid var(--line); border-radius:10px; background:#fff; }
+table { border-collapse:collapse; font-size:.9rem; margin:12px 0; display:block; overflow-x:auto; }
+th, td { border-bottom:1px solid var(--line); padding:6px 10px; text-align:left; }
+code { font-family:var(--font-data); font-size:.88em; }
+</style></head>
+<body><main>
+<p><a href="index.html">← Back</a></p>
+<h1>Results: Twin Cities venue MIP</h1>
+<p>Reproduce with <code>julia --project run_all.jl</code> &#40;about 4 min, 133 solves, HiGHS, MIP gap ≤ 1e-6 on every run&#41;. It also writes the interactive map in <code>map/</code> &#40;open <code>map/index.html</code>&#41;. All numbers below come from the CSVs in this folder. Attendance is season attendance from the 7-county metro.</p>
+<h2>1. What changes across budgets</h2>
+<table><tr><th align="right">B &#40;M&#41;</th><th align="right">What gets funded &#40;corrected model, with draw&#41;</th><th align="right">Spend</th><th align="right">Attendance</th><th align="right">Objective</th></tr><tr><td align="right">0</td><td align="right">Nothing. Aurora moves to Allianz Field &#40;free, closer&#41;</td><td align="right">0</td><td align="right">3,876,446</td><td align="right">4,059,701</td></tr><tr><td align="right">200</td><td align="right">Twins minor &#40;20-yr capital fund&#41;</td><td align="right">200.0</td><td align="right">4,000,258</td><td align="right">3,966,112</td></tr><tr><td align="right">348</td><td align="right">Twins major renovation &#43; Target Center minor &#40;Wolves, Lynx&#41;</td><td align="right">300.5</td><td align="right">4,161,747</td><td align="right">3,843,307</td></tr><tr><td align="right"><strong>500</strong></td><td align="right"><strong>&#43; Grand Casino Arena minor &#40;Wild, Frost&#41;</strong></td><td align="right"><strong>460.2</strong></td><td align="right"><strong>4,192,841</strong></td><td align="right"><strong>3,820,484</strong></td></tr><tr><td align="right">750</td><td align="right">New Twins ballpark in Bloomington; everything else status quo</td><td align="right">702.1</td><td align="right">4,299,569</td><td align="right">3,656,418</td></tr><tr><td align="right">1000</td><td align="right">New Twins ballpark at Upper Harbor, Target Center minor, Gophers renovation, Aurora soccer stadium in Bloomington</td><td align="right">983.7</td><td align="right">4,299,569</td><td align="right">3,614,473</td></tr></table>
+<ul>
+<li><p><strong>The Twins are the first priority.</strong> Their potential boost is the largest &#40;Q &#61; 1.345 for a new ballpark&#41;, so the first 226.5M &#40;major renovation&#41; raises attendance by about 248k. After that come the two shared arenas, where one renovation helps two teams.</p>
+</li>
+<li><p><strong>Attendance reaches the outing cap at B &#61; 750.</strong> From there ΣEᵢ &#61; 4,299,569 is hit in every area, and extra money only lowers travel cost, by moving venues closer to fans &#40;objective 3.66M → 3.53M at B &#61; 1500&#41;.</p>
+</li>
+<li><p><strong>Attendance is not monotone in B.</strong> At B &#61; 700 the optimum is a new three-team arena at Upper Harbor &#40;Wolves, Lynx, Wild&#41;, with the Twins reverting to status quo. Attendance falls 98k from B &#61; 650. Travel cost falls by more than the unmet-fan penalty rises, so the objective still improves &#40;3,797,661 → 3,773,206&#41;. The objective is non-increasing in B across the whole sweep, as it must be.</p>
+</li>
+<li><p><strong>Without the draw multiplier &#40;old model&#41;, attendance is flat</strong> at 3,876,446 for every B &#40;orange line in <code>attendance_vs_budget.png</code>&#41;. Money then buys only travel savings, mainly an Aurora move to Upper Harbor. The draw-off runs also report spending on renovations that change nothing: the objective doesn&#39;t charge for spending, so these are ties.</p>
+</li>
+</ul>
+<h2>2. Does the outing cap bind?</h2>
+<ul>
+<li><p><strong>At B &#61; 500: no.</strong> None of the 53 areas is at its cap &#40;total slack 106,728 trips&#41;. Raising f from 0.92 to 1.0 changes nothing at B &#61; 500.</p>
+</li>
+<li><p><strong>At B ≥ 750: yes, in every area.</strong> Attendance equals ΣEᵢ, so the cap is what stops further gains.</p>
+</li>
+<li><p><strong>Tightening to f &#61; 0.85 matters even at B &#61; 500.</strong> Attendance falls to 3,972,428 and the plan shifts: the Gophers renovation and an Aurora move to Upper Harbor replace the Grand Casino renovation. Teams compete for the same capped trips, so where one team&#39;s money goes depends on the others.</p>
+</li>
+<li><p><strong>Other binding constraints at B &#61; 500.</strong> The budget isn&#39;t tight &#40;39.8M unused, because nothing useful fits&#41;. The hosting limits at L01–L06 are tight only because each existing venue is already full with its current tenants.</p>
+</li>
+</ul>
+<h2>3. Joint vs. team-by-team &#40;B &#61; 500&#41;</h2>
+<p>In the team-by-team runs, each team optimizes alone with the full 500M while the others stay at status quo &#40;Aurora at TCO Stadium&#41;. <strong>5 of 9 teams choose differently</strong> &#40;<code>joint_vs_separate.csv</code>&#41;:</p>
+<table><tr><th align="right">Team</th><th align="right">Joint</th><th align="right">Team-by-team</th></tr><tr><td align="right">Wolves, Lynx</td><td align="right">Target Center minor renovation &#40;74M, shared&#41;</td><td align="right">Status quo</td></tr><tr><td align="right">Wild, Frost</td><td align="right">Grand Casino Arena minor renovation &#40;159.7M, shared&#41;</td><td align="right">Status quo</td></tr><tr><td align="right">Gophers</td><td align="right">Status quo</td><td align="right">New campus arena &#40;200M&#41;</td></tr><tr><td align="right">Aurora</td><td align="right">Allianz Field &#40;free&#41;</td><td align="right">New Upper Harbor soccer stadium &#40;70.4M&#41;</td></tr><tr><td align="right">Twins, Vikings, MNUFC</td><td align="right">same</td><td align="right">same</td></tr></table>
+<p>Combining the team-by-team choices costs <strong>496.9M</strong>. That fits the budget, and it satisfies the location and hosting limits. But it is a <strong>worse plan</strong>: objective 3,851,135 vs. 3,820,484 &#40;&#43;30,651&#41;, and attendance 4,150,734 vs. 4,192,841 &#40;−42,107 fans per season&#41;.</p>
+<p>Why the decisions are interdependent:</p>
+<ol>
+<li><p><strong>Shared venues.</strong> A renovation at Target Center or Grand Casino Arena serves two teams for one price. Neither team can justify it alone, and neither can take it while its partner stays at status quo, because a building has only one upgrade level &#40;constraint 9&#41;. Part of this is built into the comparison, since the benchmark fixes partners at status quo, but it reflects the real situation: shared buildings need joint decisions.</p>
+</li>
+<li><p><strong>Budget competition.</strong> Alone, each team sees the whole budget, so the Gophers and Aurora buy upgrades that look good in isolation. Jointly the same money does more at the shared arenas.</p>
+</li>
+<li><p><strong>Fan competition.</strong> The outing cap means one team&#39;s gain partly comes from other teams&#39; fans &#40;see §2, f &#61; 0.85&#41;.</p>
+</li>
+</ol>
+<h2>4. Sensitivity at B &#61; 500</h2>
+<table><tr><th align="right">Run</th><th align="right">Change vs. base</th><th align="right">Attendance</th><th align="right">Objective</th></tr><tr><td align="right">Base &#40;corrected, draw, f &#61; 0.92, T0 &#61; 30&#41;</td><td align="right">—</td><td align="right">4,192,841</td><td align="right">3,820,484</td></tr><tr><td align="right">Outing cap f &#61; 0.85</td><td align="right">Gophers renovation &#43; Aurora to Upper Harbor replace Grand Casino minor</td><td align="right">3,972,428</td><td align="right">3,962,585</td></tr><tr><td align="right">Outing cap f &#61; 1.0</td><td align="right">none</td><td align="right">4,192,841</td><td align="right">3,820,484</td></tr><tr><td align="right">Travel T0 &#61; 20 / 40 min</td><td align="right">none &#40;only the travel-cost level moves&#41;</td><td align="right">4,192,841</td><td align="right">4,408,211 / 3,027,189</td></tr><tr><td align="right">Original formulation</td><td align="right">Wolves renovate Target Center while the Lynx stay at status quo there; same split for Wild/Frost at Grand Casino</td><td align="right">4,179,213</td><td align="right">3,830,893</td></tr><tr><td align="right">Draw off</td><td align="right">Attendance can&#39;t respond to money</td><td align="right">3,876,446</td><td align="right">2,863,604*</td></tr></table>
+<p>*The draw-off objective isn&#39;t comparable: it uses status-quo demand, so it has a different unmet-fan baseline.</p>
+<ul>
+<li><p><strong>The original formulation produces exactly the problem the correction fixes.</strong> It puts two teams in one building at different upgrade levels, because charging per team makes a shared renovation cost double.</p>
+</li>
+<li><p><strong>The B &#61; 500 plan doesn&#39;t depend on the travel sigmoid midpoint.</strong></p>
+</li>
+</ul>
+<h2>5. One team per new site</h2>
+<p>This variant &#40;<code>one_team_per_new_site&#61;true</code>&#41; caps every candidate site at one team &#40;Hₗ &#61; 1&#41;. Existing venues keep their current tenants, so the Wolves and Lynx can still share Target Center, and the Wild and Frost can still share Grand Casino Arena. A full fine sweep was run under the rule &#40;green line in <code>attendance_vs_budget.png</code>&#41;.</p>
+<ul>
+<li><p><strong>At most budgets nothing changes,</strong> including all named scenarios except 700M. The optimal plan never puts two teams at a new site at those budgets anyway.</p>
+</li>
+<li><p><strong>At B &#61; 700 the rule removes the attendance dip.</strong> Without sharing, the three-team Upper Harbor arena is not allowed. The money goes to renovations instead: Twins major, Target Center minor, Grand Casino Arena major &#40;2026 plan&#41;, and the Gophers renovation. Attendance is 4,234,886, versus 4,125,743 with sharing &#40;&#43;109k&#41;. The objective is 15,994 worse, because fans travel farther.</p>
+</li>
+<li><p><strong>At B ≥ 1350 the rule costs 28k–37k in objective at the same attendance &#40;the cap&#41;.</strong> With sharing, the Wolves, Lynx and Wild move into one new Bloomington arena. Under the rule, only the Wild get it &#40;B ≥ 1400&#41;, and the Wolves and Lynx stay at Target Center.</p>
+</li>
+<li><p><strong>Reading the result:</strong> under this model, a shared new arena pays off only through travel savings, and only at budgets most proposals won&#39;t reach. Forbidding it gives up a little travel efficiency at high budgets and changes nothing at or below 650M.</p>
+</li>
+</ul>
+<h2>6. Robust budget: cost overruns</h2>
+<p>Budget constraint &#40;3&#41; is made robust to public cost overruns with the Bertsimas–Sim budget set &#40;<code>cost_gamma&#61;Γ</code>, Lecture 14&#41;. Any Γ funded projects can each cost up to σⱼ more than αⱼ. Here σⱼ is 20&#37; of αⱼ for new construction &#40;&quot;New build&quot;, &quot;New campus arena&quot;, &quot;Rebuild in place&quot;&#41; and 10&#37; for renovations; status-quo options have no overrun. The robust constraint stays linear through LP duality: Σ αⱼ yⱼ &#43; Γ p &#43; Σ rⱼ ≤ B, with p &#43; rⱼ ≥ σⱼ yⱼ and p, r ≥ 0. Γ &#61; 0 is the nominal model. Γ &#61; 9 means every funded project overruns &#40;the box set&#41;, because no plan funds more than nine. The σⱼ values are an assumption, not sourced. Full table: <code>robust_summary.csv</code>.</p>
+<table><tr><th align="right">B</th><th align="right">Γ</th><th align="right">Funded options</th><th align="right">Nominal cost</th><th align="right">Worst-case cost</th><th align="right">Attendance</th><th align="right">Objective vs Γ &#61; 0</th></tr><tr><td align="right">500</td><td align="right">0</td><td align="right">J04 J06 J09</td><td align="right">460.2</td><td align="right">460.2</td><td align="right">4,192,841</td><td align="right">—</td></tr><tr><td align="right">500</td><td align="right">1–2</td><td align="right">J04 J06 J09</td><td align="right">460.2</td><td align="right">482.9 / 498.8</td><td align="right">4,192,841</td><td align="right">0.00&#37;</td></tr><tr><td align="right">500</td><td align="right">3, 9</td><td align="right">J04 J06 J14 J45</td><td align="right">445.9</td><td align="right">490.2 / 497.6</td><td align="right">4,177,461</td><td align="right">&#43;0.26&#37;</td></tr><tr><td align="right">750</td><td align="right">0</td><td align="right">J27</td><td align="right">702.2</td><td align="right">702.2</td><td align="right">4,299,569</td><td align="right">—</td></tr><tr><td align="right">750</td><td align="right">1–9</td><td align="right">J04 J06 J10 J14</td><td align="right">663.0</td><td align="right">691.8 – 729.3</td><td align="right">4,234,886</td><td align="right">&#43;3.63&#37;</td></tr></table>
+<ul>
+<li><p><strong>At 500M, protection is almost free.</strong> The nominal plan &#40;Twins major renovation, Target Center minor, Grand Casino Arena minor&#41; survives any two overruns: 498.8M worst case. It would reach 506.2M if all three ran over. At Γ ≥ 3 the Wild/Frost&#39;s minor Grand Casino Arena renovation drops out. The Gophers&#39; Williams Arena renovation and a new Aurora stadium at Upper Harbor come in. That costs 15,380 fans &#40;−0.4&#37;&#41; and 0.26&#37; in objective.</p>
+</li>
+<li><p><strong>At 750M, a single overrun breaks the nominal plan.</strong> The Bloomington ballpark for the Twins &#40;702.2M&#41; would cost 842.6M if it ran 20&#37; over. With Γ ≥ 1 the model funds four renovations instead: Twins major, Target Center minor, Grand Casino Arena 2026 plan, and Gophers. That plan&#39;s worst case is at most 729.3M, even with every project over. It gives up 64,684 fans &#40;−1.5&#37;&#41; and 3.6&#37; in objective. It is the same plan the one-team-per-new-site rule picks at B &#61; 700.</p>
+</li>
+<li><p><strong>What drives this:</strong> one big new build carries a large single-project risk. A portfolio of renovations has smaller, lower-variance overruns. Robustness therefore favors renovations, and the plan barely depends on Γ once Γ ≥ 1.</p>
+</li>
+</ul>
+<h2>Caveats</h2>
+<ul>
+<li><p><strong>Wild leaving St. Paul.</strong> The B &#61; 700 and B &#61; 1500 plans move the Wild out of St. Paul &#40;to Upper Harbor or Bloomington&#41;. The current eligibility matrix allows that. The <code>e_kj</code> tab notes that the owner has said the Wild won&#39;t leave, which could be imposed by editing <code>e_kj</code>.</p>
+</li>
+<li><p><strong>Aurora&#39;s status quo.</strong> For the team-by-team benchmark, Aurora&#39;s status quo is TCO Stadium &#40;J16&#41;, its current venue. At any budget, the joint model moves Aurora to Allianz Field at no cost.</p>
+</li>
+<li><p><strong>Robust <code>budget_charged</code>.</strong> For robust runs, <code>budget_charged</code> in <code>scenario_summary.csv</code> is the dual bound. It can exceed the true worst case because nothing pushes p and r down. Use <code>worst_case_spend</code>, which is computed exactly from the plan.</p>
+</li>
+<li><p><strong>Deviation from the handoff.</strong> &quot;Attendance non-decreasing in B&quot; is not a property of this model &#40;see the B &#61; 700 case&#41;. The code asserts the objective is non-increasing in B and logs a warning when attendance falls.</p>
+</li>
+</ul>
+
+</main></body></html>

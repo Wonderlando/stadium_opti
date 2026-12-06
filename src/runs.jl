@@ -4,6 +4,8 @@ using DataFrames, CSV, Plots
 
 const BASE_B = 500.0
 const FINE_BUDGETS = 0.0:50.0:1500.0
+const ROBUST_BUDGETS = (500.0, 750.0)
+const ROBUST_GAMMAS = (0, 1, 2, 3, 9)   # Γ = 9 (one project per team) is the box set: every project overruns
 
 # Collects one row per run (scenario_summary.csv) and one row per run × team (choices.csv).
 struct RunLog
@@ -15,27 +17,30 @@ RunLog() = RunLog(DataFrame(), DataFrame())
 """
 Build, solve, check and log one run. `fixed` maps team index => option index (team-by-team runs).
 `f` is the outing-cap factor relative to potential demand; `T0` the travel sigmoid midpoint;
-`one_team` caps every candidate (new) site at one team.
+`one_team` caps every candidate (new) site at one team; `cost_gamma` is the robust-budget Γ.
 Returns (result, model).
 """
 function run_case!(log::RunLog, data, run, group; B, corrected=true, draw=true,
-                   f=data.outing_cap_mult, T0=data.sigmoid_T0, one_team=false, fixed=Dict{Int,Int}())
+                   f=data.outing_cap_mult, T0=data.sigmoid_T0, one_team=false, cost_gamma=0,
+                   fixed=Dict{Int,Int}())
     t = T0 == data.sigmoid_T0 ? data.t : travel_cost(data; T0)
-    model = build_model(data; B, corrected, draw, Escale=f / data.outing_cap_mult, t, one_team_per_new_site=one_team)
+    model = build_model(data; B, corrected, draw, Escale=f / data.outing_cap_mult, t,
+                        one_team_per_new_site=one_team, cost_gamma)
     for (k, j) in fixed
         fix_choice!(model, k, j)
     end
     res = solve_model!(model, data)
-    check_solution(res, data; B, corrected, one_team_per_new_site=one_team)
-    log_result!(log, data, res; run, group, B, corrected, draw, f, T0, one_team)
+    check_solution(res, data; B, corrected, one_team_per_new_site=one_team, cost_gamma)
+    log_result!(log, data, res; run, group, B, corrected, draw, f, T0, one_team, cost_gamma)
     return res, model
 end
 
 function log_result!(log::RunLog, data, res; run, group, B, corrected=true, draw=true,
-                     f=data.outing_cap_mult, T0=data.sigmoid_T0, one_team=false)
+                     f=data.outing_cap_mult, T0=data.sigmoid_T0, one_team=false, cost_gamma=0)
     push!(log.summary, (; run, group, B, corrected, draw, outing_f=f, T0, one_team_per_new_site=one_team,
-        objective=res.objective, attendance=res.attendance, unmet=res.unmet, spend=res.spend,
-        budget_charged=res.budget_charged, solve_time_s=res.solve_time, mip_gap=res.gap))
+        cost_gamma, objective=res.objective, attendance=res.attendance, unmet=res.unmet, spend=res.spend,
+        budget_charged=res.budget_charged, worst_case_spend=worst_case_spend(data, res.choice, cost_gamma),
+        solve_time_s=res.solve_time, mip_gap=res.gap))
     for (k, j) in enumerate(res.choice)
         push!(log.choices, (; run, team=data.teams[k], option=data.options[j], location=data.opt_place[j],
             upgrade_level=data.opt_level[j], alpha=data.alpha[j], Q=data.Q[j]))
@@ -142,6 +147,31 @@ function sensitivity!(log, data; B=BASE_B)
     end
 end
 
+# ---- Run 4: robust budget (cost overruns) ---------------------------------------
+
+# Γ sweep at each budget. (For robust runs budget_charged is the dual bound, which can exceed
+# the exact worst_case_spend because nothing pushes p and r down.) One row per (B, Γ): plan, nominal and worst-case cost, and the
+# price of robustness (objective increase over Γ = 0, in %).
+function robust_sweep!(log, data; budgets=ROBUST_BUDGETS, gammas=ROBUST_GAMMAS)
+    rows = DataFrame()
+    for B in budgets
+        nominal = nothing
+        for Γ in gammas
+            res, _ = run_case!(log, data, "robust B=$(Int(B)) Γ=$Γ", "robust_budget"; B, cost_gamma=Γ)
+            nominal = something(nominal, res)
+            funded = sort(unique(data.options[j] for j in res.choice if data.alpha[j] > 0))
+            push!(rows, (; B, cost_gamma=Γ, funded_options=join(funded, " "),
+                nominal_spend=res.spend, worst_case_spend=worst_case_spend(data, res.choice, Γ),
+                nominal_worst_case=worst_case_spend(data, nominal.choice, Γ),
+                attendance=res.attendance, objective=res.objective,
+                price_of_robustness_pct=100 * (res.objective / nominal.objective - 1)))
+        end
+        obj = rows.objective[rows.B .== B]   # more protection can never improve the objective
+        all(diff(obj) .>= -1e-6 * maximum(obj)) || error("Objective falls as Γ grows at B=$B: $obj")
+    end
+    return rows
+end
+
 # ---- Outputs ----------------------------------------------------------------------
 
 # Budget, hosting and outing-cap constraints at the base case, with slack and a tight flag.
@@ -183,6 +213,7 @@ function run_all(data; outdir=joinpath(@__DIR__, "..", "results"))
     println("Run 1: budget sweep"); budget_sweep!(log, data)
     println("Run 2: joint vs. team-by-team"); jvs, combined = joint_vs_separate!(log, data)
     println("Run 3: sensitivity"); sensitivity!(log, data)
+    println("Run 4: robust budget"); robust = robust_sweep!(log, data)
 
     _, base = run_case!(log, data, "base B=$(Int(BASE_B)) (for binding.csv)", "binding"; B=BASE_B)
 
@@ -190,8 +221,10 @@ function run_all(data; outdir=joinpath(@__DIR__, "..", "results"))
     CSV.write(joinpath(outdir, "choices.csv"), log.choices)
     CSV.write(joinpath(outdir, "binding.csv"), binding_table(base, data))
     CSV.write(joinpath(outdir, "joint_vs_separate.csv"), jvs)
+    CSV.write(joinpath(outdir, "robust_summary.csv"), robust)
     plot_attendance(log.summary, data, joinpath(outdir, "attendance_vs_budget.png"))
     export_map(data, log.summary, log.choices; outdir)
+    export_site(outdir)
 
     println("Combined team-by-team plan: cost \$$(round(combined.cost, digits=1))M, ",
             "budget_ok=$(combined.budget_ok), location_ok=$(combined.location_ok), hosting_ok=$(combined.hosting_ok)")

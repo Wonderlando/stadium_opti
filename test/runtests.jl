@@ -4,6 +4,7 @@ using Test
 
 include(joinpath(@__DIR__, "..", "src", "data.jl"))
 include(joinpath(@__DIR__, "..", "src", "model.jl"))
+include(joinpath(@__DIR__, "..", "src", "site.jl"))
 
 data = load_data(joinpath(@__DIR__, "..", "venue_model_data.xlsx"))  # runs validate()
 
@@ -48,6 +49,32 @@ end
 
 include(joinpath(@__DIR__, "..", "src", "map.jl"))
 
+@testset "robust budget (cost overruns)" begin
+    sigma = cost_sd(data)
+    j(name) = findfirst(==(name), data.options)
+    @test sigma[j("J01")] == 0                                    # status quo: no overrun
+    @test sigma[j("J06")] ≈ 0.10 * data.alpha[j("J06")]           # renovation
+    @test sigma[j("J19")] ≈ 0.20 * data.alpha[j("J19")]           # new build
+    @test sigma[j("J07")] ≈ 0.20 * data.alpha[j("J07")]           # rebuild in place
+    # worst case adds the Γ largest overruns, fractional Γ in part
+    plan = [j("J06"), j("J09"), j("J01")]
+    @test worst_case_spend(data, plan, 0) ≈ data.alpha[j("J06")] + data.alpha[j("J09")]
+    @test worst_case_spend(data, plan, 1) ≈ worst_case_spend(data, plan, 0) + sigma[j("J09")]
+    @test worst_case_spend(data, plan, 1.5) ≈ worst_case_spend(data, plan, 1) + 0.5 * sigma[j("J06")]
+    @test worst_case_spend(data, plan, 9) ≈ worst_case_spend(data, plan, 2)
+
+    nominal = solve(B=500.0)
+    @test solve(B=500.0, cost_gamma=0).objective ≈ nominal.objective
+    robust = [solve(B=500.0, cost_gamma=Γ) for Γ in (1, 2, 9)]
+    for (Γ, res) in zip((1, 2, 9), robust)
+        @test check_solution(res, data; B=500.0, corrected=true, cost_gamma=Γ)
+        # the dual row bounds the true worst case from above (p, r need not be minimal)
+        @test res.budget_charged >= worst_case_spend(data, res.choice, Γ) - 1e-6
+    end
+    @test issorted([nominal.objective; getfield.(robust, :objective)])
+    @test_throws ErrorException build_model(data; B=500.0, corrected=false, cost_gamma=1)
+end
+
 @testset "map projection matches OSM tile convention" begin
     @test all(isapprox.(tile_xy(0.0, 0.0, 1), (1.0, 1.0); atol=1e-12))
     @test all(isapprox.(tile_xy(85.0511287798, -180.0, 3), (0.0, 0.0); atol=1e-6))
@@ -60,4 +87,16 @@ include(joinpath(@__DIR__, "..", "src", "map.jl"))
         x, y = tile_xy(lat, lon, v.zoom)
         @test xs[1] <= x < xs[2] + 1 && ys[1] <= y < ys[2] + 1
     end
+end
+
+@testset "results site links only files that exist" begin
+    dir = mktempdir()
+    write(joinpath(dir, "RESULTS.md"), "# Results\n\n| a | b |\n|---|---|\n| 1 | 2 |\n")
+    write(joinpath(dir, "choices.csv"), "x\n")
+    export_site(dir)
+    hub = read(joinpath(dir, "index.html"), String)
+    @test occursin("href=\"choices.csv\"", hub)
+    @test !occursin("href=\"robust_summary.csv\"", hub)
+    @test occursin("map/index.html", hub)
+    @test occursin("<table>", read(joinpath(dir, "results.html"), String))
 end
