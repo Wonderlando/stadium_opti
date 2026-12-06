@@ -890,6 +890,564 @@ fine B=1500 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
 fine B=1500 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
 fine B=1500 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
 fine B=1500 one team per new site,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=0 Γ=1,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=0 Γ=1,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=0 Γ=1,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=0 Γ=1,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=0 Γ=1,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=0 Γ=1,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=0 Γ=1,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=0 Γ=1,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=0 Γ=1,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=50 Γ=1,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=50 Γ=1,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=50 Γ=1,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=50 Γ=1,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=50 Γ=1,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=50 Γ=1,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=50 Γ=1,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=50 Γ=1,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=50 Γ=1,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=100 Γ=1,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=100 Γ=1,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=100 Γ=1,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=100 Γ=1,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=100 Γ=1,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=100 Γ=1,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=100 Γ=1,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=100 Γ=1,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=100 Γ=1,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=150 Γ=1,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=150 Γ=1,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=150 Γ=1,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=150 Γ=1,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=150 Γ=1,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=150 Γ=1,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=150 Γ=1,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=150 Γ=1,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=150 Γ=1,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=200 Γ=1,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=200 Γ=1,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=200 Γ=1,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=200 Γ=1,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=200 Γ=1,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=200 Γ=1,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=200 Γ=1,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=200 Γ=1,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=200 Γ=1,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=250 Γ=1,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=250 Γ=1,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=250 Γ=1,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=250 Γ=1,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=250 Γ=1,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=250 Γ=1,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=250 Γ=1,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=250 Γ=1,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=250 Γ=1,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=300 Γ=1,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=300 Γ=1,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=300 Γ=1,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=300 Γ=1,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=300 Γ=1,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=300 Γ=1,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=300 Γ=1,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=300 Γ=1,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=300 Γ=1,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=350 Γ=1,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=350 Γ=1,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=350 Γ=1,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=350 Γ=1,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=350 Γ=1,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=350 Γ=1,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=350 Γ=1,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=350 Γ=1,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=350 Γ=1,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=400 Γ=1,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=400 Γ=1,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=400 Γ=1,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=400 Γ=1,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=400 Γ=1,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=400 Γ=1,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=400 Γ=1,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=400 Γ=1,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=400 Γ=1,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=450 Γ=1,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=450 Γ=1,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=450 Γ=1,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=450 Γ=1,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=450 Γ=1,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=450 Γ=1,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=450 Γ=1,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=450 Γ=1,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=450 Γ=1,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=500 Γ=1,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=500 Γ=1,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=500 Γ=1,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=500 Γ=1,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=500 Γ=1,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=500 Γ=1,FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=500 Γ=1,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=500 Γ=1,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=500 Γ=1,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=550 Γ=1,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=550 Γ=1,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=550 Γ=1,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=550 Γ=1,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=550 Γ=1,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=550 Γ=1,FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=550 Γ=1,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=550 Γ=1,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=550 Γ=1,AUR,J28,Bloomington (SE of Mall of America),New build,64.5525,1.175
+fine B=600 Γ=1,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=600 Γ=1,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=600 Γ=1,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=600 Γ=1,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=600 Γ=1,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=600 Γ=1,FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=600 Γ=1,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=600 Γ=1,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=600 Γ=1,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=650 Γ=1,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=650 Γ=1,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=650 Γ=1,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=650 Γ=1,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=650 Γ=1,WIL,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=650 Γ=1,FRO,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=650 Γ=1,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=650 Γ=1,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=650 Γ=1,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=700 Γ=1,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=700 Γ=1,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=700 Γ=1,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=700 Γ=1,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=700 Γ=1,WIL,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=700 Γ=1,FRO,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=700 Γ=1,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=700 Γ=1,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=700 Γ=1,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=750 Γ=1,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=750 Γ=1,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=750 Γ=1,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=750 Γ=1,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=750 Γ=1,WIL,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=750 Γ=1,FRO,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=750 Γ=1,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=750 Γ=1,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=750 Γ=1,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=800 Γ=1,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=800 Γ=1,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=800 Γ=1,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=800 Γ=1,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=800 Γ=1,WIL,J11,Grand Casino Arena,Full vision,425.5,1.13125
+fine B=800 Γ=1,FRO,J11,Grand Casino Arena,Full vision,425.5,1.13125
+fine B=800 Γ=1,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=800 Γ=1,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=800 Γ=1,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=850 Γ=1,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=850 Γ=1,TWI,J27,Bloomington (SE of Mall of America),New build,702.15,1.345
+fine B=850 Γ=1,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=850 Γ=1,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=850 Γ=1,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=850 Γ=1,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=850 Γ=1,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=850 Γ=1,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=850 Γ=1,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=900 Γ=1,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=900 Γ=1,TWI,J27,Bloomington (SE of Mall of America),New build,702.15,1.345
+fine B=900 Γ=1,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=900 Γ=1,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=900 Γ=1,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=900 Γ=1,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=900 Γ=1,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=900 Γ=1,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=900 Γ=1,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=950 Γ=1,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=950 Γ=1,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=950 Γ=1,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=950 Γ=1,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=950 Γ=1,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=950 Γ=1,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=950 Γ=1,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=950 Γ=1,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=950 Γ=1,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1000 Γ=1,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1000 Γ=1,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1000 Γ=1,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1000 Γ=1,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1000 Γ=1,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1000 Γ=1,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1000 Γ=1,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1000 Γ=1,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1000 Γ=1,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1050 Γ=1,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1050 Γ=1,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1050 Γ=1,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1050 Γ=1,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1050 Γ=1,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1050 Γ=1,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1050 Γ=1,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1050 Γ=1,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1050 Γ=1,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1100 Γ=1,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1100 Γ=1,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1100 Γ=1,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1100 Γ=1,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1100 Γ=1,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1100 Γ=1,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1100 Γ=1,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1100 Γ=1,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=1100 Γ=1,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1150 Γ=1,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1150 Γ=1,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1150 Γ=1,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1150 Γ=1,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1150 Γ=1,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1150 Γ=1,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1150 Γ=1,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1150 Γ=1,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=1150 Γ=1,AUR,J28,Bloomington (SE of Mall of America),New build,64.5525,1.175
+fine B=1200 Γ=1,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1200 Γ=1,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1200 Γ=1,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1200 Γ=1,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1200 Γ=1,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=1200 Γ=1,FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=1200 Γ=1,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1200 Γ=1,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1200 Γ=1,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1250 Γ=1,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1250 Γ=1,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1250 Γ=1,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1250 Γ=1,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1250 Γ=1,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=1250 Γ=1,FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=1250 Γ=1,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1250 Γ=1,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=1250 Γ=1,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1300 Γ=1,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1300 Γ=1,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1300 Γ=1,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1300 Γ=1,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1300 Γ=1,WIL,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=1300 Γ=1,FRO,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=1300 Γ=1,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1300 Γ=1,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1300 Γ=1,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1350 Γ=1,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1350 Γ=1,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1350 Γ=1,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1350 Γ=1,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1350 Γ=1,WIL,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=1350 Γ=1,FRO,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=1350 Γ=1,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1350 Γ=1,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1350 Γ=1,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1400 Γ=1,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1400 Γ=1,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1400 Γ=1,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1400 Γ=1,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1400 Γ=1,WIL,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=1400 Γ=1,FRO,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=1400 Γ=1,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1400 Γ=1,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=1400 Γ=1,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1450 Γ=1,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1450 Γ=1,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1450 Γ=1,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1450 Γ=1,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1450 Γ=1,WIL,J11,Grand Casino Arena,Full vision,425.5,1.13125
+fine B=1450 Γ=1,FRO,J11,Grand Casino Arena,Full vision,425.5,1.13125
+fine B=1450 Γ=1,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1450 Γ=1,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1450 Γ=1,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1500 Γ=1,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1500 Γ=1,TWI,J27,Bloomington (SE of Mall of America),New build,702.15,1.345
+fine B=1500 Γ=1,WOL,J35,Brooklyn Park,New build,634.2,1.175
+fine B=1500 Γ=1,LYN,J35,Brooklyn Park,New build,634.2,1.175
+fine B=1500 Γ=1,WIL,J35,Brooklyn Park,New build,634.2,1.175
+fine B=1500 Γ=1,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1500 Γ=1,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1500 Γ=1,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1500 Γ=1,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=0 Γ=1 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=0 Γ=1 one team per new site,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=0 Γ=1 one team per new site,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=0 Γ=1 one team per new site,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=0 Γ=1 one team per new site,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=0 Γ=1 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=0 Γ=1 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=0 Γ=1 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=0 Γ=1 one team per new site,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=50 Γ=1 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=50 Γ=1 one team per new site,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=50 Γ=1 one team per new site,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=50 Γ=1 one team per new site,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=50 Γ=1 one team per new site,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=50 Γ=1 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=50 Γ=1 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=50 Γ=1 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=50 Γ=1 one team per new site,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=100 Γ=1 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=100 Γ=1 one team per new site,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=100 Γ=1 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=100 Γ=1 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=100 Γ=1 one team per new site,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=100 Γ=1 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=100 Γ=1 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=100 Γ=1 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=100 Γ=1 one team per new site,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=150 Γ=1 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=150 Γ=1 one team per new site,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=150 Γ=1 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=150 Γ=1 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=150 Γ=1 one team per new site,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=150 Γ=1 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=150 Γ=1 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=150 Γ=1 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=150 Γ=1 one team per new site,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=200 Γ=1 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=200 Γ=1 one team per new site,TWI,J02,Target Field,Status quo,0.0,1.0
+fine B=200 Γ=1 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=200 Γ=1 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=200 Γ=1 one team per new site,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=200 Γ=1 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=200 Γ=1 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=200 Γ=1 one team per new site,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=200 Γ=1 one team per new site,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=250 Γ=1 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=250 Γ=1 one team per new site,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=250 Γ=1 one team per new site,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=250 Γ=1 one team per new site,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=250 Γ=1 one team per new site,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=250 Γ=1 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=250 Γ=1 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=250 Γ=1 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=250 Γ=1 one team per new site,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=300 Γ=1 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=300 Γ=1 one team per new site,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=300 Γ=1 one team per new site,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=300 Γ=1 one team per new site,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=300 Γ=1 one team per new site,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=300 Γ=1 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=300 Γ=1 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=300 Γ=1 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=300 Γ=1 one team per new site,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=350 Γ=1 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=350 Γ=1 one team per new site,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=350 Γ=1 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=350 Γ=1 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=350 Γ=1 one team per new site,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=350 Γ=1 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=350 Γ=1 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=350 Γ=1 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=350 Γ=1 one team per new site,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=400 Γ=1 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=400 Γ=1 one team per new site,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=400 Γ=1 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=400 Γ=1 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=400 Γ=1 one team per new site,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=400 Γ=1 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=400 Γ=1 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=400 Γ=1 one team per new site,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=400 Γ=1 one team per new site,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=450 Γ=1 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=450 Γ=1 one team per new site,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=450 Γ=1 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=450 Γ=1 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=450 Γ=1 one team per new site,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=450 Γ=1 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=450 Γ=1 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=450 Γ=1 one team per new site,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=450 Γ=1 one team per new site,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=500 Γ=1 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=500 Γ=1 one team per new site,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=500 Γ=1 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=500 Γ=1 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=500 Γ=1 one team per new site,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=500 Γ=1 one team per new site,FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=500 Γ=1 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=500 Γ=1 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=500 Γ=1 one team per new site,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=550 Γ=1 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=550 Γ=1 one team per new site,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=550 Γ=1 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=550 Γ=1 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=550 Γ=1 one team per new site,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=550 Γ=1 one team per new site,FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=550 Γ=1 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=550 Γ=1 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=550 Γ=1 one team per new site,AUR,J28,Bloomington (SE of Mall of America),New build,64.5525,1.175
+fine B=600 Γ=1 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=600 Γ=1 one team per new site,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=600 Γ=1 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=600 Γ=1 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=600 Γ=1 one team per new site,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=600 Γ=1 one team per new site,FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=600 Γ=1 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=600 Γ=1 one team per new site,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=600 Γ=1 one team per new site,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=650 Γ=1 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=650 Γ=1 one team per new site,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=650 Γ=1 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=650 Γ=1 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=650 Γ=1 one team per new site,WIL,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=650 Γ=1 one team per new site,FRO,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=650 Γ=1 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=650 Γ=1 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=650 Γ=1 one team per new site,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=700 Γ=1 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=700 Γ=1 one team per new site,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=700 Γ=1 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=700 Γ=1 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=700 Γ=1 one team per new site,WIL,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=700 Γ=1 one team per new site,FRO,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=700 Γ=1 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=700 Γ=1 one team per new site,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=700 Γ=1 one team per new site,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=750 Γ=1 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=750 Γ=1 one team per new site,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=750 Γ=1 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=750 Γ=1 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=750 Γ=1 one team per new site,WIL,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=750 Γ=1 one team per new site,FRO,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=750 Γ=1 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=750 Γ=1 one team per new site,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=750 Γ=1 one team per new site,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=800 Γ=1 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=800 Γ=1 one team per new site,TWI,J04,Target Field,Major renovation,226.5,1.1725
+fine B=800 Γ=1 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=800 Γ=1 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=800 Γ=1 one team per new site,WIL,J11,Grand Casino Arena,Full vision,425.5,1.13125
+fine B=800 Γ=1 one team per new site,FRO,J11,Grand Casino Arena,Full vision,425.5,1.13125
+fine B=800 Γ=1 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=800 Γ=1 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=800 Γ=1 one team per new site,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=850 Γ=1 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=850 Γ=1 one team per new site,TWI,J27,Bloomington (SE of Mall of America),New build,702.15,1.345
+fine B=850 Γ=1 one team per new site,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=850 Γ=1 one team per new site,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=850 Γ=1 one team per new site,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=850 Γ=1 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=850 Γ=1 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=850 Γ=1 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=850 Γ=1 one team per new site,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=900 Γ=1 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=900 Γ=1 one team per new site,TWI,J27,Bloomington (SE of Mall of America),New build,702.15,1.345
+fine B=900 Γ=1 one team per new site,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=900 Γ=1 one team per new site,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=900 Γ=1 one team per new site,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=900 Γ=1 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=900 Γ=1 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=900 Γ=1 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=900 Γ=1 one team per new site,AUR,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=950 Γ=1 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=950 Γ=1 one team per new site,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=950 Γ=1 one team per new site,WOL,J05,Target Center,Status quo,0.0,1.0
+fine B=950 Γ=1 one team per new site,LYN,J05,Target Center,Status quo,0.0,1.0
+fine B=950 Γ=1 one team per new site,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=950 Γ=1 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=950 Γ=1 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=950 Γ=1 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=950 Γ=1 one team per new site,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1000 Γ=1 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1000 Γ=1 one team per new site,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1000 Γ=1 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1000 Γ=1 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1000 Γ=1 one team per new site,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1000 Γ=1 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1000 Γ=1 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1000 Γ=1 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1000 Γ=1 one team per new site,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1050 Γ=1 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1050 Γ=1 one team per new site,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1050 Γ=1 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1050 Γ=1 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1050 Γ=1 one team per new site,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1050 Γ=1 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1050 Γ=1 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1050 Γ=1 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1050 Γ=1 one team per new site,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1100 Γ=1 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1100 Γ=1 one team per new site,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1100 Γ=1 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1100 Γ=1 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1100 Γ=1 one team per new site,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1100 Γ=1 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1100 Γ=1 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1100 Γ=1 one team per new site,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=1100 Γ=1 one team per new site,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1150 Γ=1 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1150 Γ=1 one team per new site,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1150 Γ=1 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1150 Γ=1 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1150 Γ=1 one team per new site,WIL,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1150 Γ=1 one team per new site,FRO,J08,Grand Casino Arena,Status quo,0.0,1.0
+fine B=1150 Γ=1 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1150 Γ=1 one team per new site,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=1150 Γ=1 one team per new site,AUR,J28,Bloomington (SE of Mall of America),New build,64.5525,1.175
+fine B=1200 Γ=1 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1200 Γ=1 one team per new site,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1200 Γ=1 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1200 Γ=1 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1200 Γ=1 one team per new site,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=1200 Γ=1 one team per new site,FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=1200 Γ=1 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1200 Γ=1 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1200 Γ=1 one team per new site,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1250 Γ=1 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1250 Γ=1 one team per new site,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1250 Γ=1 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1250 Γ=1 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1250 Γ=1 one team per new site,WIL,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=1250 Γ=1 one team per new site,FRO,J09,Grand Casino Arena,Minor renovation,159.722222222222,1.04375
+fine B=1250 Γ=1 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1250 Γ=1 one team per new site,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=1250 Γ=1 one team per new site,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1300 Γ=1 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1300 Γ=1 one team per new site,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1300 Γ=1 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1300 Γ=1 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1300 Γ=1 one team per new site,WIL,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=1300 Γ=1 one team per new site,FRO,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=1300 Γ=1 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1300 Γ=1 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1300 Γ=1 one team per new site,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1350 Γ=1 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1350 Γ=1 one team per new site,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1350 Γ=1 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1350 Γ=1 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1350 Γ=1 one team per new site,WIL,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=1350 Γ=1 one team per new site,FRO,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=1350 Γ=1 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1350 Γ=1 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1350 Γ=1 one team per new site,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1400 Γ=1 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1400 Γ=1 one team per new site,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1400 Γ=1 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1400 Γ=1 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1400 Γ=1 one team per new site,WIL,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=1400 Γ=1 one team per new site,FRO,J10,Grand Casino Arena,Major renovation (2026 plan),287.5,1.0875
+fine B=1400 Γ=1 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1400 Γ=1 one team per new site,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=1400 Γ=1 one team per new site,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1450 Γ=1 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1450 Γ=1 one team per new site,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1450 Γ=1 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1450 Γ=1 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1450 Γ=1 one team per new site,WIL,J11,Grand Casino Arena,Full vision,425.5,1.13125
+fine B=1450 Γ=1 one team per new site,FRO,J11,Grand Casino Arena,Full vision,425.5,1.13125
+fine B=1450 Γ=1 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1450 Γ=1 one team per new site,GOP,J13,Williams Arena (UMN campus),Status quo,0.0,1.0
+fine B=1450 Γ=1 one team per new site,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
+fine B=1500 Γ=1 one team per new site,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
+fine B=1500 Γ=1 one team per new site,TWI,J44,Upper Harbor Terminal,New build,770.1,1.345
+fine B=1500 Γ=1 one team per new site,WOL,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1500 Γ=1 one team per new site,LYN,J06,Target Center,Minor renovation,74.0,1.04375
+fine B=1500 Γ=1 one team per new site,WIL,J11,Grand Casino Arena,Full vision,425.5,1.13125
+fine B=1500 Γ=1 one team per new site,FRO,J11,Grand Casino Arena,Full vision,425.5,1.13125
+fine B=1500 Γ=1 one team per new site,MNU,J12,Allianz Field,Status quo (shared),0.0,1.0
+fine B=1500 Γ=1 one team per new site,GOP,J14,Williams Arena (UMN campus),Renovation (smaller),75.0,1.0875
+fine B=1500 Γ=1 one team per new site,AUR,J16,TCO Stadium (Viking Lakes),Status quo,0.0,1.0
 joint B=500,VIK,J01,U.S. Bank Stadium,Status quo,0.0,1.0
 joint B=500,TWI,J04,Target Field,Major renovation,226.5,1.1725
 joint B=500,WOL,J06,Target Center,Minor renovation,74.0,1.04375

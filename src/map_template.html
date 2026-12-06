@@ -136,7 +136,7 @@ footer { font-size: 0.78rem; color: var(--muted); }
   <header>
     <div class="eyebrow">Venue MIP · corrected model with draw · fine budget sweep</div>
     <h1>Where each team plays as public money grows</h1>
-    <p>Drag the budget to see the optimal plan at each level from $0 to $1.5B, and switch the site rule to forbid shared new venues. Pick a team to follow it. Venue colour shows what is funded, arrows show teams moving from their current venue, and shaded bubbles are the 53 demand areas sized by population.</p>
+    <p>Drag the budget to see the optimal plan at each level from $0 to $1.5B, switch the site rule to forbid shared new venues, and protect the budget against cost overruns (any one funded project running 10% over for a renovation, 20% for a new build). Pick a team to follow it. Venue colour shows what is funded, arrows show teams moving from their current venue, and shaded bubbles are the 53 demand areas sized by population.</p>
   </header>
 
   <section class="controls" aria-label="Budget and teams">
@@ -146,6 +146,7 @@ footer { font-size: 0.78rem; color: var(--muted); }
     </div>
     <div class="chips" id="scenarios"><span class="row-label">Scenarios:</span></div>
     <div class="chips" id="rules" role="group" aria-label="Site rule"><span class="row-label">Site rule:</span></div>
+    <div class="chips" id="overruns" role="group" aria-label="Cost overruns"><span class="row-label">Cost overruns:</span></div>
     <div class="chips" id="teamPicker" role="group" aria-label="Highlight a team"><span class="row-label">Follow a team:</span></div>
   </section>
 
@@ -193,7 +194,8 @@ footer { font-size: 0.78rem; color: var(--muted); }
   const D = JSON.parse(document.getElementById('data').textContent);
   const loc = Object.fromEntries(D.locs.map(l => [l.id, l]));
   const team = Object.fromEntries(D.teams.map(t => [t.id, t]));
-  const rules = Object.fromEntries(D.rules.map(r => [r.id, { ...r, byB: Object.fromEntries(r.budgets.map(b => [b.B, b])) }]));
+  const byBudget = Object.fromEntries(Object.entries(D.sweeps).map(([k, sw]) => [k, Object.fromEntries(sw.map(b => [b.B, b]))]));
+  const label = (list, id) => list.find(x => x.id === id).label;
   const view = Object.fromEntries(D.views.map(v => [v.id, v]));
   const NEW_LEVELS = ['New build', 'New campus arena', 'Rebuild in place'];
   const kind = lvl => lvl.startsWith('Status quo') ? 'sq' : NEW_LEVELS.includes(lvl) ? 'new' : 'reno';
@@ -205,11 +207,16 @@ footer { font-size: 0.78rem; color: var(--muted); }
     : `<span class="badge" aria-hidden="true">${esc(id)}</span>`;
 
   const SCEN = [[0, 'No public money'], [200, 'Wild state ask'], [500, 'Base case'], [750, 'Two major projects'], [1000, 'Generous'], [1500, 'Sweep max']];
-  const state = { B: 500, view: 'metro', team: null, areas: true, rule: 'shared' };
-  const byB = () => rules[state.rule].byB;
+  const state = { B: 500, view: 'metro', team: null, areas: true, rule: 'shared', overrun: 'nominal' };
+  const key = (rule = state.rule, overrun = state.overrun) => `${rule}|${overrun}`;
+  const byB = () => byBudget[key()];
   const RULE_NOTE = {
     shared: 'The dip at $700M is real: a new three-team arena at Upper Harbor cuts travel cost by more than the lost fans cost.',
     one_team: 'Each new site takes at most one team; existing venues keep their current tenants.',
+  };
+  const OVERRUN_NOTE = {
+    nominal: '',
+    robust: 'With overruns protected, every plan must fit the budget even if its costliest overrun happens, which favours several renovations over one big new build.',
   };
 
   const svg = document.getElementById('map');
@@ -239,13 +246,19 @@ footer { font-size: 0.78rem; color: var(--muted); }
     b.addEventListener('click', () => setTeam(t.id));
     picker.appendChild(b);
   }
-  const ruleBox = document.getElementById('rules');
-  for (const r of D.rules) {
-    const b = document.createElement('button');
-    b.className = 'chip-btn'; b.type = 'button'; b.dataset.rule = r.id; b.textContent = r.label;
-    b.addEventListener('click', () => { state.rule = r.id; render(); });
-    ruleBox.appendChild(b);
+  // Chip row that sets state[field]; buttons carry data-id for the pressed state.
+  function chipRow(box, items, field) {
+    for (const it of items) {
+      const b = document.createElement('button');
+      b.className = 'chip-btn'; b.type = 'button'; b.dataset.id = it.id; b.textContent = it.label;
+      b.addEventListener('click', () => { state[field] = it.id; render(); });
+      box.appendChild(b);
+    }
   }
+  const ruleBox = document.getElementById('rules');
+  const overrunBox = document.getElementById('overruns');
+  chipRow(ruleBox, D.rules, 'rule');
+  chipRow(overrunBox, D.overruns, 'overrun');
   const viewBtns = document.getElementById('views');
   for (const v of D.views) {
     const b = document.createElement('button');
@@ -435,7 +448,8 @@ footer { font-size: 0.78rem; color: var(--muted); }
     document.getElementById('budgetOut').innerHTML = `$${state.B.toLocaleString('en-US')}<small>M</small>`;
     scenBox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.b === state.B));
     viewBtns.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === state.view));
-    ruleBox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.rule === state.rule));
+    ruleBox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === state.rule));
+    overrunBox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === state.overrun));
     picker.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.team === state.team));
   }
 
@@ -444,7 +458,9 @@ footer { font-size: 0.78rem; color: var(--muted); }
     const items = [
       ['Season attendance', fmt(r.att), `${r.att >= base.att ? '+' : '−'}${fmt(Math.abs(r.att - base.att))} vs. $0`],
       ['Share of outing cap', (100 * r.att / D.cap).toFixed(1) + '%', `cap ${fmt(D.cap)} trips`],
-      ['Public spend', money(r.spend), `${money(state.B - r.spend)} of budget unused`],
+      ['Public spend', money(r.spend), state.overrun === 'robust'
+        ? `worst case with an overrun ${money(r.worst)}`
+        : `${money(state.B - r.spend)} of budget unused`],
       ['Objective', fmt(r.obj), 'unmet penalty + travel cost'],
     ];
     document.getElementById('stats').innerHTML = items.map(([k, v, d]) =>
@@ -465,12 +481,15 @@ footer { font-size: 0.78rem; color: var(--muted); }
     el('line', { x1: L, x2: SW - R, y1: Y(D.cap), y2: Y(D.cap), stroke: 'var(--muted)', 'stroke-dasharray': '4 3', 'stroke-width': 1 }, s);
     el('text', { x: SW - R, y: Y(D.cap) - 4, 'text-anchor': 'end', 'font-size': 10, fill: 'var(--muted)' }, s).textContent = 'outing cap';
     const line = budgets => budgets.map((b, i) => `${i ? 'L' : 'M'}${X(b.B)} ${Y(b.att)}`).join(' ');
-    for (const r of D.rules) if (r.id !== state.rule)
-      el('path', { d: line(r.budgets), fill: 'none', stroke: 'var(--muted)', 'stroke-width': 1.5, 'stroke-dasharray': '3 3', opacity: 0.7 }, s);
-    el('path', { d: line(rules[state.rule].budgets), fill: 'none', stroke: 'var(--reno)', 'stroke-width': 2, 'stroke-linejoin': 'round' }, s);
-    const other = D.rules.find(r => r.id !== state.rule);
+    // Comparison lines: dashed = other site rule, dotted = other overrun setting.
+    const otherRule = D.rules.find(r => r.id !== state.rule).id;
+    const otherOverrun = D.overruns.find(o => o.id !== state.overrun).id;
+    el('path', { d: line(D.sweeps[key(otherRule)]), fill: 'none', stroke: 'var(--muted)', 'stroke-width': 1.5, 'stroke-dasharray': '6 3', opacity: 0.7 }, s);
+    el('path', { d: line(D.sweeps[key(state.rule, otherOverrun)]), fill: 'none', stroke: 'var(--muted)', 'stroke-width': 1.5, 'stroke-dasharray': '1.5 3', 'stroke-linecap': 'round', opacity: 0.9 }, s);
+    el('path', { d: line(D.sweeps[key()]), fill: 'none', stroke: 'var(--reno)', 'stroke-width': 2, 'stroke-linejoin': 'round' }, s);
     document.getElementById('sparkNote').textContent =
-      `Click the chart to jump to a budget. The dashed grey line is "${other.label}". ${RULE_NOTE[state.rule]}`;
+      `Click the chart to jump to a budget. Dashed grey: site rule "${label(D.rules, otherRule)}". ` +
+      `Dotted grey: overruns ${label(D.overruns, otherOverrun).toLowerCase()}. ${RULE_NOTE[state.rule]} ${OVERRUN_NOTE[state.overrun]}`;
     el('line', { x1: X(state.B), x2: X(state.B), y1: T, y2: SH - B, stroke: 'var(--ink)', 'stroke-width': 1, opacity: 0.35 }, s);
     el('circle', { cx: X(state.B), cy: Y(byB()[state.B].att), r: 5, fill: 'var(--reno)', stroke: 'var(--surface)', 'stroke-width': 2 }, s);
     s.onclick = e => {

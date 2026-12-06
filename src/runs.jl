@@ -5,7 +5,8 @@ using DataFrames, CSV, Plots
 const BASE_B = 500.0
 const FINE_BUDGETS = 0.0:50.0:1500.0
 const ROBUST_BUDGETS = (500.0, 750.0)
-const ROBUST_GAMMAS = (0, 1, 2, 3, 9)   # Γ = 9 (one project per team) is the box set: every project overruns
+const ROBUST_GAMMAS = (0, 1, 2, 3, 9)
+const FINE_SWEEP_GAMMA = 1   # robust fine sweeps (shown on the map): protect against the largest single overrun   # Γ = 9 (one project per team) is the box set: every project overruns
 
 # Collects one row per run (scenario_summary.csv) and one row per run × team (choices.csv).
 struct RunLog
@@ -60,7 +61,12 @@ function budget_sweep!(log, data)
     for B in FINE_BUDGETS
         run_case!(log, data, "fine B=$(Int(B)) one team per new site", "fine_sweep_one_team"; B, one_team=true)
     end
-    for group in ("fine_sweep", "fine_sweep_no_draw", "fine_sweep_one_team")
+    Γ = FINE_SWEEP_GAMMA
+    for one_team in (false, true), B in FINE_BUDGETS
+        run_case!(log, data, "fine B=$(Int(B)) Γ=$Γ$(one_team ? " one team per new site" : "")",
+                  one_team ? "fine_sweep_one_team_robust" : "fine_sweep_robust"; B, one_team, cost_gamma=Γ)
+    end
+    for group in ("fine_sweep", "fine_sweep_no_draw", "fine_sweep_one_team", "fine_sweep_robust", "fine_sweep_one_team_robust")
         check_monotone(log.summary[log.summary.group .== group, :], group)
     end
 end

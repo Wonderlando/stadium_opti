@@ -56,7 +56,8 @@ end
 function map_payload(data::VenueData, summary, choices, logos)
     choice_of(run) = Dict(r.team => r.option for r in eachrow(choices[choices.run .== run, :]))
     sweep(group) = [Dict("B" => r.B, "att" => r.attendance, "spend" => r.spend, "obj" => r.objective,
-                         "choice" => choice_of(r.run)) for r in eachrow(summary[summary.group .== group, :])]
+                         "worst" => r.worst_case_spend, "choice" => choice_of(r.run))
+                    for r in eachrow(summary[summary.group .== group, :])]
     return Dict(
         "views" => [Dict("id" => v.id, "label" => v.label, "lat" => v.lat, "lon" => v.lon, "zoom" => v.zoom,
                          "tiles" => [[x, y] for (_, x, y) in view_tiles(v)]) for v in MAP_VIEWS],
@@ -70,14 +71,22 @@ function map_payload(data::VenueData, summary, choices, logos)
                        for j in eachindex(data.options)),
         "teams" => [Dict("id" => k, "name" => data.team_name[n], "logo" => logos[k]) for (n, k) in enumerate(data.teams)],
         "status_quo" => Dict(data.teams[k] => data.options[data.status_quo[k]] for k in eachindex(data.teams)),
-        "rules" => [Dict("id" => "shared", "label" => "Sharing allowed", "budgets" => sweep("fine_sweep")),
-                    Dict("id" => "one_team", "label" => "One team per new site", "budgets" => sweep("fine_sweep_one_team"))],
+        "rules" => [Dict("id" => "shared", "label" => "Sharing allowed"),
+                    Dict("id" => "one_team", "label" => "One team per new site")],
+        "overruns" => [Dict("id" => "nominal", "label" => "Ignored"),
+                       Dict("id" => "robust", "label" => "Protected (Γ = $FINE_SWEEP_GAMMA)")],
+        # one fine sweep per (site rule, overrun setting), keyed "rule|overrun"
+        "sweeps" => Dict("shared|nominal" => sweep("fine_sweep"),
+                         "one_team|nominal" => sweep("fine_sweep_one_team"),
+                         "shared|robust" => sweep("fine_sweep_robust"),
+                         "one_team|robust" => sweep("fine_sweep_one_team_robust")),
         "cap" => sum(data.E))
 end
 
 """
 Write results/map/index.html plus tiles/ and logos/ beside it, from the run tables
-(scenario_summary and choices; the map shows the draw-on fine sweeps under both site rules). The folder is self-contained:
+(scenario_summary and choices; the map shows the draw-on fine sweeps under both site rules, with and
+without the robust budget). The folder is self-contained:
 open index.html locally, or publish the folder as a page.
 """
 function export_map(data::VenueData, summary, choices; outdir)

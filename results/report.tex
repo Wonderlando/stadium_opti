@@ -229,7 +229,7 @@ Setting $H_l = 1$ for the 18 candidate locations (existing venues keep their cur
 \section{Implementation}
 %=====================================================================
 
-The model is written in Julia with JuMP and solved with HiGHS. At $B = 500$ it has 7,070 variables (180 binary) and 7,304 constraints. All 133 runs solve to proven optimality with relative MIP gap at most $10^{-6}$; the median solve time is 0.4\,s and the longest is 11\,s. One command (\texttt{julia --project run\_all.jl}) loads and validates the workbook, runs every scenario, and writes all tables, the chart and an interactive map. The code asserts the sanity checks below on every run and fails loudly if any is violated:
+The model is written in Julia with JuMP and solved with HiGHS. At $B = 500$ it has 7,070 variables (180 binary) and 7,304 constraints. All 195 runs solve to proven optimality with relative MIP gap at most $10^{-6}$; the median solve time is 0.4\,s and the longest is 11\,s. One command (\texttt{julia --project run\_all.jl}) loads and validates the workbook, runs every scenario, and writes all tables, the chart and an interactive map. The code asserts the sanity checks below on every run and fails loudly if any is violated:
 \begin{itemize}
   \item dimensions (53/59/9/25) and identifiers agree across all tabs, and $t_{ij}$ matches the sigmoid of $\text{Time}_{il}$;
   \item $\sum_i E_i = 0.92 \sum_{i,k} d_{ik}$, $E_i$ exceeds status-quo demand in every area, and $m_{kj} \in [0,1]$ with $\max_j m_{kj} = 1$;

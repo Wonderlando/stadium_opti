@@ -1,6 +1,6 @@
 # Results: Twin Cities venue MIP
 
-Reproduce with `julia --project run_all.jl` (about 4 min, 133 solves, HiGHS, MIP gap ≤ 1e-6 on every run). It also writes the interactive map in `map/` (open `map/index.html`). All numbers below come from the CSVs in this folder. Attendance is season attendance from the 7-county metro.
+Reproduce with `julia --project run_all.jl` (about 4 min, 195 solves, HiGHS, MIP gap ≤ 1e-6 on every run). It also writes the interactive map in `map/` (open `map/index.html`). All numbers below come from the CSVs in this folder. Attendance is season attendance from the 7-county metro.
 
 ## 1. What changes across budgets
 
@@ -83,6 +83,7 @@ Budget constraint (3) is made robust to public cost overruns with the Bertsimas�
 
 - **At $500M, protection is almost free.** The nominal plan (Twins major renovation, Target Center minor, Grand Casino Arena minor) survives any two overruns: $498.8M worst case. It would reach $506.2M if all three ran over. At Γ ≥ 3 the Wild/Frost's minor Grand Casino Arena renovation drops out. The Gophers' Williams Arena renovation and a new Aurora stadium at Upper Harbor come in. That costs 15,380 fans (−0.4%) and 0.26% in objective.
 - **At $750M, a single overrun breaks the nominal plan.** The Bloomington ballpark for the Twins ($702.2M) would cost $842.6M if it ran 20% over. With Γ ≥ 1 the model funds four renovations instead: Twins major, Target Center minor, Grand Casino Arena 2026 plan, and Gophers. That plan's worst case is at most $729.3M, even with every project over. It gives up 64,684 fans (−1.5%) and 3.6% in objective. It is the same plan the one-team-per-new-site rule picks at B = 700.
+- **On the map,** the "Cost overruns" toggle switches to a fine sweep at Γ = 1 ($0–1,500M, both site rules). Protection also removes the $700M attendance dip: the shared Upper Harbor arena no longer fits, so the plan is the four-renovation one (4,234,886 fans).
 - **What drives this:** one big new build carries a large single-project risk. A portfolio of renovations has smaller, lower-variance overruns. Robustness therefore favors renovations, and the plan barely depends on Γ once Γ ≥ 1.
 
 ## Caveats
